@@ -136,7 +136,7 @@ jobs:
       - run: |
           mkdir result && cd result
           gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | "\(.name) \(.conclusion) \(.started_at) \(.completed_at)"' > jobs.txt
-          for id in $(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.name != "report") | .id'); do gh api "repos/$GH_REPO/actions/jobs/$id/logs" > all.txt 2> "$id.txt" || true; tail -150 all.txt >> "$id.txt"; rm all.txt; done
+          for id in $(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.name != "report") | .id'); do gh api "repos/$GH_REPO/actions/jobs/$id/logs" --allow-escape-sequences > all.txt 2> "$id.txt" || true; tail -150 all.txt >> "$id.txt"; rm all.txt; done
           gh release view "$GITHUB_REF_NAME" --json isDraft,name,url,assets --jq '.name, .url, "draft: \(.isDraft)", (.assets[] | "\(.size) \(.name)")' > release.txt 2>&1 || true
           git init -q -b release-result
           git config user.name "github-actions[bot]"
