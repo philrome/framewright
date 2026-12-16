@@ -1,0 +1,5 @@
+2026-12-16 20:24:44,689 INFO framewright.__main__: Framewright 0.16.1 starting
+2026-12-16 20:24:45,611 INFO framewright.ui.viewer: OpenGL 4.1 APPLE-21.1.1 on Apple Software Renderer
+2026-12-16 20:25:14,220 INFO framewright.export.exporter: Encoder h264_nvenc is not available: h264_nvenc
+2026-12-16 20:25:14,221 INFO framewright.export.exporter: Encoder h264_amf is not available: h264_amf
+2026-12-16 20:25:14,221 INFO framewright.export.exporter: Encoder h264_qsv is not available: h264_qsv

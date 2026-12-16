@@ -1,0 +1,3 @@
+qt.qpa.fonts: Populating font family aliases took 63 ms. Replace uses of missing font family "Segoe UI" with one that exists to avoid this cost. 
+qt.qpa.window: Can not manage visual effect areas in views without a container layer
+qt.qpa.window: Can not manage visual effect areas in views without a container layer

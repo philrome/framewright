@@ -1,0 +1,4 @@
+total 431304
+drwxr-xr-x   3 runner  staff         96 Dec 16 20:24 .
+drwxr-xr-x  22 runner  staff        704 Dec 16 20:24 ..
+-rw-r--r--@  1 runner  staff  220825355 Dec 16 20:24 Framewright-0.16.1-mac-apple-chip.dmg

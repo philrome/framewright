@@ -1,0 +1,172 @@
+{
+ "format": "framewright-project",
+ "version": 4,
+ "name": "Untitled",
+ "width": 1920,
+ "height": 1080,
+ "rate": "30",
+ "id": "bb9fa213e74c4679904af1465aae2bb8",
+ "media": [
+  {
+   "path": "/Users/runner/work/framewright/framewright/result/demo.mp4",
+   "kind": "video",
+   "id": "379a517ee7034e5490f2a168f9227764",
+   "width": 1280,
+   "height": 720,
+   "rate": "30",
+   "frames": 150,
+   "duration": 5.0,
+   "has_audio": true,
+   "audio_rate": 44100,
+   "channels": 1,
+   "video_codec": "h264",
+   "audio_codec": "aac",
+   "file_size": 1932911,
+   "alpha": false,
+   "folder": "",
+   "credit": "",
+   "relative_path": "demo.mp4"
+  }
+ ],
+ "tracks": [
+  {
+   "kind": "video",
+   "name": "V2",
+   "clips": [
+    {
+     "media": "",
+     "start": 0,
+     "length": 150,
+     "offset": 0,
+     "link": "",
+     "values": {},
+     "effects": [],
+     "masks": [],
+     "blend": "normal",
+     "intro": null,
+     "outro": null,
+     "role": "text",
+     "text": {
+      "content": "Hello Mac",
+      "font": "Segoe Script",
+      "bold": true,
+      "italic": false,
+      "align": "center",
+      "arrive": "flicker",
+      "leave": "",
+      "by": "word",
+      "spoken": "",
+      "words": [],
+      "values": {
+       "size": 120.0,
+       "color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "stroke": 3.0,
+       "stroke_color": [
+        1.0,
+        0.176,
+        0.584
+       ],
+       "shadow": 100.0,
+       "shadow_color": [
+        1.0,
+        0.176,
+        0.584
+       ],
+       "shadow_distance": 0.0,
+       "shadow_blur": 34.0,
+       "box_margin": 24.0,
+       "box_radius": 12.0
+      }
+     },
+     "trackers": [],
+     "follow": null,
+     "steady": null,
+     "smooth": "",
+     "backdrop": "",
+     "cutout": "",
+     "voice": "",
+     "sticker": "",
+     "id": "96b71bcb1c254611a1aced0be985b111"
+    }
+   ],
+   "muted": false,
+   "solo": false,
+   "locked": false,
+   "height": 58,
+   "gain": 0.0,
+   "pan": 0.0,
+   "id": "23b7d6acf46a4b53a55582b5f0189e56"
+  },
+  {
+   "kind": "video",
+   "name": "V1",
+   "clips": [
+    {
+     "media": "379a517ee7034e5490f2a168f9227764",
+     "start": 0,
+     "length": 150,
+     "offset": 0,
+     "link": "",
+     "values": {},
+     "effects": [],
+     "masks": [],
+     "blend": "normal",
+     "intro": null,
+     "outro": null,
+     "role": "",
+     "text": null,
+     "trackers": [],
+     "follow": null,
+     "steady": null,
+     "smooth": "",
+     "backdrop": "",
+     "cutout": "",
+     "voice": "",
+     "sticker": "",
+     "id": "05c85fa7f5cc4fdb960580b067cc37f8"
+    }
+   ],
+   "muted": false,
+   "solo": false,
+   "locked": false,
+   "height": 58,
+   "gain": 0.0,
+   "pan": 0.0,
+   "id": "c7fe306e19e04d08ad9e77ba28414488"
+  },
+  {
+   "kind": "audio",
+   "name": "A1",
+   "clips": [],
+   "muted": false,
+   "solo": false,
+   "locked": false,
+   "height": 58,
+   "gain": 0.0,
+   "pan": 0.0,
+   "id": "b6b363b632514c68995cd94ac1117885"
+  },
+  {
+   "kind": "audio",
+   "name": "A2",
+   "clips": [],
+   "muted": false,
+   "solo": false,
+   "locked": false,
+   "height": 58,
+   "gain": 0.0,
+   "pan": 0.0,
+   "id": "98c3380dc84641e593428ff40cd28e65"
+  }
+ ],
+ "markers": [],
+ "open": "main",
+ "open_name": "Main timeline",
+ "sequences": [],
+ "fonts": [],
+ "relative_fonts": []
+}
