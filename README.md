@@ -1,12 +1,12 @@
 # Framewright
 
-A non-destructive video editor for Windows 10 and 11. Every feature is available to everyone.
+A non-destructive video editor for Windows 10 and 11, Macs with an Apple chip, and Linux. Every feature is available to everyone.
 
-**Status: version 0.16.0, for trying out.** All six phases of the plan in
+**Status: version 0.16.1, for trying out.** All six phases of the plan in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) are done, and the same document says what was and was not tested.
 
 - **How to use it:** the [guide](framewright/guide.md), also in the app under Help.
-- **Install it:** open `dist/Framewright-0.16.0-win64.msi`.
+- **Install it:** see the first page of the guide. The packages are made in `dist`.
 
 ## Run from source
 
@@ -22,6 +22,8 @@ To set up the folder `.venv` again:
 
 The last one replaces the FFmpeg that comes with PyAV by one without GPL parts.
 
+On Linux the paths are `.venv/bin/python` and `installer/ffmpeg.py`, which needs `patchelf`. On a Mac, `installer/mac.sh` does all of it.
+
 ## Test
 
     .venv\Scripts\python.exe -m pytest
@@ -33,7 +35,8 @@ while they run.
 
     .venv\Scripts\python.exe installer\build.py
 
-It writes `dist/Framewright-<version>-win64.msi`. Raise `VERSION` in `framewright/__init__.py` first, so that it replaces the
+It writes `dist/Framewright-<version>-win64.msi`. For Linux, see the first lines of `installer/linux/Dockerfile`. For Macs, update the branch `mac` on GitHub:
+`.github/workflows/mac.yml` then builds and tests the `.dmg` there. Raise `VERSION` in `framewright/__init__.py` first, so that it replaces the
 installed version. Installers are not signed, so Windows warns the people you
 give one to. It may be shared freely: see "Licence".
 

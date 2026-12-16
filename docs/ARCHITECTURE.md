@@ -6,7 +6,7 @@
 
 | Concern | Choice | Why |
 |---|---|---|
-| Desktop UI | Qt 6 (PySide6) | Dockable, resizable panels, mature text and input handling, native Windows |
+| Desktop UI | Qt 6 (PySide6) | Dockable, resizable panels, mature text and input handling, on Windows, macOS and Linux |
 | Decode / encode | FFmpeg libraries through PyAV | In-process, exact timestamps, hardware encoders, no command-line piping |
 | Compositing, effects, masks | OpenGL 3.3 shaders through ModernGL | Runs on NVIDIA, AMD and Intel; one renderer serves both preview and export |
 | Audio | PortAudio (sounddevice) + NumPy | The sound card is the playback master clock |
@@ -40,7 +40,7 @@ had to be copied back to system memory. Phase 5 measured again with heavier 4K f
 framewright/
   core/       project model, animation, timeline edits, undo, save/load, recovery, SRT, time arithmetic   (no UI, no codecs)
   media/      probing, frame-accurate video and audio readers, the picture memory, proxies, HDR conversion, thumbnails,
-              waveforms, tracking, watching (shaking, scenes, what to look at), pictures between frames, Windows voices, and listening (speech,
+              waveforms, tracking, watching (shaking, scenes, what to look at), pictures between frames, voices of the system, and listening (speech,
               beats, transcription)
   playback/   audio output and master clock, player, recording, and listening to a sound while it arrives from
               the internet
@@ -48,8 +48,10 @@ framewright/
               sound effects and voices, layout, reframing, and GPU renderer, shared by preview and export
   ui/         windows and panels
   export/     encoder and render queue
+  system.py   everything that differs between Windows, macOS and Linux
+  fonts/      stand-ins for the fonts of Windows on the other systems
   guide.md    the user guide, shown under Help
-installer/    build.py makes the .msi with cx_Freeze, plus the licence texts that go into it
+installer/    build.py makes the .msi, .dmg, .deb and .tar.gz with cx_Freeze, plus the licence texts that go into them
 tests/
 ```
 
@@ -222,6 +224,10 @@ start if the app did not close normally.
 | faster-whisper, tokenizers, huggingface_hub, tqdm, Silero speech finder | MIT, Apache 2.0, MPL 2.0 | Include the notices |
 | CTranslate2 | MIT, **but contains Intel MKL and comes with Intel OpenMP, which are not open source** | Allowed to be passed on, with their terms. Its NVIDIA file is left out |
 | ONNX Runtime with DirectML | MIT, **but DirectML has Microsoft's own terms** | The same |
+| Fonts in `framewright/fonts`, for macOS and Linux | SIL Open Font License 1.1 | Include `OFL.txt`. Left out of the Windows package |
+| PortAudio, libxcb and libxkbcommon, in the Linux packages | MIT | Include the notices |
+| FFmpeg 9.1 for Macs, built by `installer/mac.sh` | LGPL, with the same kinds of libraries | As above. PyAV is compiled against it |
+| espeak-ng, the voices on Linux | GPL v3 | **Not shipped.** The app starts the program if the user has installed it |
 | Whisper speech models, downloaded by the user | MIT | Not in the installer |
 
 H.264, HEVC and AAC may also carry patent licensing obligations for commercial distribution in some

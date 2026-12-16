@@ -1,14 +1,23 @@
 # Framewright guide
 
-Framewright is a video editor for Windows 10 and 11. It never changes your own files: a project only remembers what you did
+Framewright is a video editor for Windows 10 and 11, Macs with an Apple chip, and Linux. It never changes your own files: a project only remembers what you did
 with them.
 
 ## Install and remove
 
-Open the `.msi` file. It installs for you alone, so it needs no administrator. It is not signed by a known publisher, so
+**Windows:** open the `.msi` file. It installs for you alone, so it needs no administrator. It is not signed by a known publisher, so
 Windows may warn about it: choose **More info**, then **Run anyway**. A newer version replaces an older one and keeps
 your settings. Remove the app in **Settings > Apps**. Projects and videos stay where they are. Settings, logs, thumbnails
 and proxies stay in `%LOCALAPPDATA%\Framewright`, and you can delete that folder yourself.
+
+**Mac** (Apple chip, macOS 15 or newer): open the `.dmg` file and drag Framewright to Applications. It is not signed by a developer known to Apple, so
+macOS refuses it the first time: open it once, then choose **System Settings > Privacy & Security > Open Anyway**. Settings are in
+`~/Library/Application Support/Framewright`.
+
+**Linux** (64-bit, as new as Ubuntu 24.04, Debian 13 or Fedora 40): open the `.deb` file on Ubuntu, Mint and Debian. Elsewhere, unpack the `.tar.gz`
+file and run `install.sh` in it. `install.sh --remove` removes it again. Settings are in `~/.local/share/Framewright`.
+
+In this guide, Ctrl is ⌘ on a Mac.
 
 ## A first edit
 
@@ -70,8 +79,8 @@ undo brings the old one back.
   wear headphones. The recording is added at the playhead and saved in `Music\Framewright`.
 - **Text to speech**, beside it: type something, choose a voice and press **Listen**, then **Add to timeline**. To read text that is on
   the timeline, select it first. Each text is then read where it begins.
-- The voices are those of Windows. Add more, also in other languages, under **Settings > Time & Language > Speech**. Check Microsoft's
-  terms before you use them in a video you sell.
+- The voices are those of your system. Add more, also in other languages, in Windows under **Settings > Time & Language > Speech**, and on a Mac
+  under **System Settings > Accessibility > Spoken Content**. Linux needs the package `espeak-ng`. Check the terms of Microsoft or Apple before you use them in a video you sell.
 
 - **Voice changer**, in the Audio tab of Details, has 18 voices, such as a robot, a giant, a telephone and a cave. It works on any sound.
 
@@ -238,7 +247,7 @@ to Microsoft.
 ## Sharing the app
 
 Framewright is free. You may use it for anything, give the installer to anyone, and change it. Your videos are yours. Music, photos and stickers from others
-keep their own terms, and so do the voices of Windows.
+keep their own terms, and so do the voices of your system.
 
 ## Not included
 
@@ -262,9 +271,13 @@ keep their own terms, and so do the voices of Windows.
   out from behind something else. Tracking on such a clip can be off by less than a frame.
 - Following a subject into another shape was tried on six real videos. It kept the speaker in an interview, dancers and groups in view, and
   partly missed a cyclist seen from behind and an animal as wide as the picture. Clips with position, size or rotation that changes keep their middle.
-- Emoji are drawn by Windows, so they look different on Windows 10 and 11. Check Microsoft's terms before you use them in a video you sell.
+- Emoji are drawn by Windows or macOS, so they look different on each. Check the terms of Microsoft or Apple before you use them in a video you sell.
+- Macs and Linux lack the fonts of Windows that the app's text styles use. Free fonts take their place there, so text looks a little different.
+- Away from Windows, removing backgrounds runs on the processor and takes longer.
 - Stabilising does not take away the wobble ("jelly") that phone cameras add to fast movement.
 - Recording has been tested with a made-up microphone only, so check the first one. If it is not in time, drag it.
+- A transition at a cut shows a little more of both clips than the timeline does. Where a clip was not trimmed there is nothing more, so its picture stands
+  still and its sound stops at the cut. Trim both clips a little to avoid that.
 - A speed ramp made with keyframes keeps the clip's length, and holds the last frame if the footage runs out.
 - A mask shape can only blend between keyframes with the same number of points. The app keeps them equal.
 - The chroma key is tested on generated green screens, not on real footage.

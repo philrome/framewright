@@ -29,6 +29,8 @@ ONNX Runtime                 MIT                           https://github.com/mi
 DirectML                     Microsoft's own terms         Not available
 sounddevice                  MIT                           https://github.com/spatialaudio/python-sounddevice
 PortAudio                    MIT                           https://www.portaudio.com
+Fonts (macOS, Linux)         SIL Open Font License 1.1     https://github.com/google/fonts
+libxcb, libxkbcommon (Linux) MIT                           https://xcb.freedesktop.org, https://xkbcommon.org
 cffi                         MIT                           https://github.com/python-cffi/cffi
 Python                       PSF licence                   https://www.python.org
 cx_Freeze                    PSF licence                   https://github.com/marcelotduarte/cx_Freeze
@@ -37,7 +39,10 @@ Framewright itself is free for everyone under the MIT licence. You may use this 
 Intel MKL, Intel OpenMP and DirectML may only be passed on unchanged, as a part of the app.
 
 PyAV was changed: the names of the FFmpeg files in its module _bundle were replaced, so that it uses the FFmpeg above instead of its own.
-FFmpeg is in separate files in lib\av.libs, so you can replace it with your own build of the same version.
+On Linux the same was done in its modules. On a Mac, PyAV was compiled against FFmpeg n9.1, unchanged, by installer/mac.sh of Framewright's source.
+DirectML, Intel MKL and Intel OpenMP are only in the packages that need them.
+
+FFmpeg is in separate files in lib\av.libs (on a Mac in lib), so you can replace it with your own build of the same version.
 
 The speech models are not in the package. The app downloads them from https://huggingface.co/Systran (MIT).
 
