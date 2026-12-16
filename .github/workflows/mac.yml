@@ -34,6 +34,8 @@ jobs:
       - name: Build and test
         run: |
           mkdir result
+          # Something of macOS sometimes takes the focus from the window under test; these show what.
+          (i=100; while sleep 30; do screencapture -x -t jpg "result/tests_$i.jpg"; i=$((i+1)); done) &
           bash installer/mac.sh test 2>&1 | tee result/build.txt
       - name: Start the app from the package
         if: success() || failure()
@@ -69,7 +71,7 @@ jobs:
           osascript -e 'tell application "System Events" to keystroke "e" using command down' > result/keys.txt 2>&1 || true
           sleep 4; screencapture -x result/export1.png || true
           osascript -e 'tell application "System Events" to key code 36' >> result/keys.txt 2>&1 || true
-          sleep 30; screencapture -x result/export2.png || true
+          sleep 90; screencapture -x result/export2.png || true
           find ~ -maxdepth 2 \( -name '*.mp4' -o -name '*.mov' \) -exec ls -la {} \; > result/exported.txt 2>&1 || true
           cp ~/Library/"Application Support"/Framewright/log.txt result/log.txt || true
           cp ~/Library/Logs/DiagnosticReports/Framewright* result/ || true

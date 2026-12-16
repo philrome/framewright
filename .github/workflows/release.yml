@@ -93,10 +93,28 @@ jobs:
         run: |
           hdiutil attach dist/*.dmg -nobrowse -mountpoint /tmp/disk
           cp -R /tmp/disk/Framewright.app /Applications/
-          open -a /Applications/Framewright.app
+          PYTHONPATH=. QT_QPA_PLATFORM=offscreen .venv/bin/python -c "
+          from dataclasses import replace
+          from pathlib import Path
+          from PySide6.QtWidgets import QApplication
+          app = QApplication([])
+          from framewright.core import project as P, timeline as T
+          from framewright.render.text import preset_clip
+          p = P.Project()
+          P.save(replace(p, tracks=T.place(p.tracks, preset_clip('neon_pink', 0, 30, p.width, p.height, 'Hello Mac'))), Path('demo.fwproj').resolve())"
+          open -a /Applications/Framewright.app "$PWD/demo.fwproj"
           sleep 25
           pgrep -fl Framewright
           grep "OpenGL [0-9]" ~/Library/"Application Support"/Framewright/log.txt
+          # Command E and Return: export with what the window suggests.
+          osascript -e 'tell application "System Events" to keystroke "e" using command down'; sleep 5
+          osascript -e 'tell application "System Events" to key code 36'
+          for i in $(seq 36); do sleep 5; find ~ -maxdepth 2 -name '*.mp4' ! -name '*.part.mp4' | grep . && break; done
+          file=$(find ~ -maxdepth 2 -name '*.mp4' ! -name '*.part.mp4' | head -1)
+          [ -n "$file" ] || { cat ~/Library/"Application Support"/Framewright/log.txt; echo "Nothing was exported."; exit 1; }
+          .venv/bin/python -c "
+          import av, sys
+          with av.open(sys.argv[1]) as f: print(f.streams.video[0].codec_context.name, f.streams.video[0].width, sum(1 for _ in f.decode(video=0)), 'frames')" "$file"
       - run: gh release upload "$GITHUB_REF_NAME" dist/*.dmg --clobber
 
   publish:
@@ -104,3 +122,23 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+
+  # What happened, in the branch release-result, for those who only have Git.
+  report:
+    needs: [draft, windows, linux, mac, publish]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - run: |
+          mkdir result && cd result
+          gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | "\(.name) \(.conclusion) \(.started_at) \(.completed_at)"' > jobs.txt
+          for id in $(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.name != "report") | .id'); do gh api "repos/$GH_REPO/actions/jobs/$id/logs" | tail -150 > "$id.txt" || true; done
+          gh release view "$GITHUB_REF_NAME" --json isDraft,name,url,assets --jq '.name, .url, "draft: \(.isDraft)", (.assets[] | "\(.size) \(.name)")' > release.txt 2>&1 || true
+          git init -q -b release-result
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Release $GITHUB_REF_NAME"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -q -f "https://github.com/$GH_REPO.git" release-result

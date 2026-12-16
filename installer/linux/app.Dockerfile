@@ -6,9 +6,9 @@
 FROM ubuntu:24.04
 LABEL org.opencontainers.image.source="https://github.com/philrome/framewright" org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.description="Framewright, a free video editor, with everything it needs to run on Linux"
-COPY framewright_*_amd64.deb /tmp/framewright.deb
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/framewright.deb libgl1-mesa-dri libglx-mesa0 espeak-ng \
-    && rm -rf /tmp/framewright.deb /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local
+ENV LANG=C.UTF-8
+RUN --mount=type=bind,target=/packages apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/framewright_*_amd64.deb libgl1-mesa-dri libglx-mesa0 espeak-ng \
+    && rm -rf /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local
 USER editor
 WORKDIR /home/editor
 ENTRYPOINT ["framewright"]
