@@ -39,18 +39,41 @@ jobs:
         if: success() || failure()
         run: |
           ls -la dist
+          ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=5 -f lavfi -i sine=440:d=5 -pix_fmt yuv420p result/demo.mp4
+          PYTHONPATH=. QT_QPA_PLATFORM=offscreen .venv/bin/python -c "
+          from dataclasses import replace
+          from pathlib import Path
+          from PySide6.QtWidgets import QApplication
+          app = QApplication([])
+          from framewright.core import project as P, timeline as T
+          from framewright.media.probe import probe
+          from framewright.render.text import preset_clip
+          item, p = probe(str(Path('result/demo.mp4').resolve())), P.Project()
+          tracks = T.place(T.place(p.tracks, P.Clip(item.id, 0, 150)), preset_clip('neon_pink', 0, 150, p.width, p.height, 'Hello Mac'))
+          P.save(replace(p, media=[item], tracks=tracks), Path('result/demo.fwproj').resolve())"
           hdiutil attach dist/*.dmg -nobrowse -mountpoint /tmp/disk
           cp -R /tmp/disk/Framewright.app /Applications/
           # Away with everything it could have borrowed from this Mac.
           sudo mv /opt/homebrew /opt/homebrew-away
           mv build-mac build-mac-away; mv .venv venv-away
-          { find /Applications/Framewright.app -type f \( -name '*.dylib' -o -name '*.so' -o -name Framewright \) -exec otool -L {} + | grep -E "^[[:space:]]+(/opt|/Users|/usr/local)" | sort | uniq -c || true; } > result/outside.txt
-          open -a /Applications/Framewright.app
+          find /Applications/Framewright.app -type f \( -name '*.dylib' -o -name '*.so' -o -name Framewright \) | while read -r f; do
+            own=$(otool -D "$f" | tail -n +2)
+            otool -L "$f" | tail -n +2 | awk '{print $1}' | grep -vxF "${own:-none}" | grep -E "^(/opt|/Users|/usr/local)" | sed "s|^|$(basename "$f") needs |" || true
+          done > result/outside.txt
+          find /Applications/Framewright.app -name '*.dylib' -exec ls -la {} + | awk '{print $5, $NF}' | sort -rn > result/libraries.txt
+          for f in $(find /Applications/Framewright.app -name 'libavcodec*.dylib' -o -name 'libavutil*.dylib'); do echo "$f"; strings "$f" | grep -E -m3 -e "--(enable|prefix)" -e "^(LGPL|GPL) version" || true; done > result/ffmpeg.txt
+          open -a /Applications/Framewright.app "$PWD/result/demo.fwproj"
           sleep 25
           screencapture -x result/app.png || true
           pgrep -fl Framewright > result/running.txt || echo "not running" > result/running.txt
+          osascript -e 'tell application "System Events" to keystroke "e" using command down' > result/keys.txt 2>&1 || true
+          sleep 4; screencapture -x result/export1.png || true
+          osascript -e 'tell application "System Events" to key code 36' >> result/keys.txt 2>&1 || true
+          sleep 30; screencapture -x result/export2.png || true
+          find ~ -maxdepth 2 \( -name '*.mp4' -o -name '*.mov' \) -exec ls -la {} \; > result/exported.txt 2>&1 || true
           cp ~/Library/"Application Support"/Framewright/log.txt result/log.txt || true
           cp ~/Library/Logs/DiagnosticReports/Framewright* result/ || true
+          pkill Framewright || true; sleep 3
           /Applications/Framewright.app/Contents/MacOS/Framewright > result/said.txt 2>&1 & sleep 10; kill $! || true
       - name: Write down what happened
         if: always()

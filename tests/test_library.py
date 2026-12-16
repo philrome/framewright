@@ -67,7 +67,7 @@ def test_filters_animations_and_curves_in_the_window(clip_open):  # noqa: F811
     for tab, panel in (("Filters", w.filters), ("Animations", w.motions)):
         w.library.tabs[tab].click()
         assert panel.isVisible() and panel.group.count() > 3
-        wait(lambda panel=panel: not panel._waiting)
+        wait(lambda panel=panel: not panel._waiting, 60)  # every tile is drawn, which is slow without a graphics card
         panel.search.setText("nothing like this")
         assert all(panel.list.item(i).isHidden() for i in range(panel.list.count()))
     assert w.viewer.preview.renderer.problem == ""

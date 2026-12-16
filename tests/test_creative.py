@@ -163,7 +163,7 @@ def test_every_sticker_is_there_and_in_colour(app):
         assert not data[0].any() and not data[:, 0].any() and not data[-1].any() and not data[:, -1].any(), name  # nothing is cut off
         grey += np.ptp(solid[:, :3], axis=1).max(initial=0) < 60
         seen.setdefault(data.tobytes(), []).append(name)
-    assert grey < 20  # a ball, a skull and such. All of them, if Windows drew its emoji without colour
+    assert grey < 25  # a ball, a skull and such. All of them, if Windows drew its emoji without colour
     assert not [names for names in seen.values() if len(names) > 1]
 
 

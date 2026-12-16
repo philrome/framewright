@@ -93,6 +93,8 @@ def trim(lib: Path):
         shutil.rmtree(lib / "framewright/fonts")  # they stand in for fonts that Windows has
     for file in (lib / "cv2").glob("opencv_videoio_ffmpeg*"):  # the app reads video with PyAV
         file.unlink()
+    for file in lib.rglob("libportaudio*asio.dll"):  # never loaded, and ASIO has terms of its own
+        file.unlink()
     for file in lib.rglob("cudnn*.dll"):  # for NVIDIA cards, which captions do not use
         file.unlink()
 
