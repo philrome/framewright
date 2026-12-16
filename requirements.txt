@@ -1,0 +1,23 @@
+# Runtime. Licences: see docs/ARCHITECTURE.md
+PySide6-Essentials==6.12.1
+av==19.1.0  # then run installer/ffmpeg.py, which takes out the GPL parts
+numpy==2.5.5
+moderngl==5.13.0
+opencv-python-headless==5.1.0.95
+sounddevice==0.5.6
+winrt-runtime==4.2.1 ; sys_platform == "win32"
+winrt-Windows.Foundation==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Media.SpeechSynthesis==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.3231 ; sys_platform == "win32"
+# Removing backgrounds and making captions. faster-whisper has to be installed with --no-deps, because it asks for another build of onnxruntime:
+#   pip install --no-deps faster-whisper==1.2.1
+onnxruntime-directml==1.24.4 ; sys_platform == "win32"
+onnxruntime==1.24.4 ; sys_platform != "win32"
+ctranslate2==4.9.3
+tokenizers==0.23.3
+huggingface_hub==2.7.0
+tqdm==4.70.2
+# Development
+pytest==9.2.0
+cx_Freeze==8.8.0  # only for installer/build.py

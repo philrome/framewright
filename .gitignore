@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+build-mac/
+dist/
+installer/vendor/
+# The videos have their own place: too large for here.
+Video_Marketing/

@@ -1,0 +1,28 @@
+# Builds and tests Framewright for Macs with an Apple chip. Start it under Actions > Mac > Run workflow.
+name: Mac
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["framewright/**", "installer/**", "tests/**", "requirements.txt", ".github/workflows/mac.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FFmpeg with every encoder, for the test videos only
+        run: brew install ffmpeg
+      - name: Build and test
+        run: bash installer/mac.sh test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Framewright-mac
+          path: dist/*.dmg
+          if-no-files-found: warn

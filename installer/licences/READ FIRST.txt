@@ -1,0 +1,44 @@
+FRAMEWRIGHT: SOFTWARE BY OTHERS IN THIS PACKAGE
+
+This folder has the licence texts that came with each part. Texts of the GPL 3, LGPL 3 and LGPL 2.1
+are here too.
+
+Part                         Licence                       Source code
+---------------------------  ----------------------------  ---------------------------------------------
+Qt 6, PySide6, shiboken6     LGPL 3                        https://code.qt.io
+FFmpeg 9.1                   LGPL 3                        https://github.com/FFmpeg/FFmpeg (6a99270c64)
+Libraries in FFmpeg          Each has its own licence:     https://github.com/FFmpeg-Builds/FFmpeg-Builds
+(OpenH264, Kvazaar, SVT-AV1, LGPL, BSD, MIT and similar    (texts and sources are in the file
+dav1d, libvpx, LAME, Opus,                                 "FFmpeg libraries LICENSES.txt")
+FreeType and others)
+PyAV                         BSD 3-Clause                  https://github.com/PyAV-Org/PyAV
+NumPy                        BSD 3-Clause                  https://github.com/numpy/numpy
+OpenCV                       Apache 2.0                    https://github.com/opencv/opencv-python
+ModernGL, glcontext          MIT                           https://github.com/moderngl/moderngl
+YuNet face finder            MIT                           https://github.com/opencv/opencv_zoo
+VitTrack object tracker      Apache 2.0                    https://github.com/opencv/opencv_zoo
+MODNet people finder         Apache 2.0                    https://github.com/ZHKKKe/MODNet
+faster-whisper               MIT                           https://github.com/SYSTRAN/faster-whisper
+CTranslate2                  MIT                           https://github.com/OpenNMT/CTranslate2
+Intel MKL (in CTranslate2)   Intel Simplified Software     Not available
+and Intel OpenMP
+Silero speech finder         MIT                           https://github.com/snakers4/silero-vad
+tokenizers, huggingface_hub  Apache 2.0                    https://github.com/huggingface
+tqdm                         MPL 2.0 and MIT               https://github.com/tqdm/tqdm
+ONNX Runtime                 MIT                           https://github.com/microsoft/onnxruntime
+DirectML                     Microsoft's own terms         Not available
+sounddevice                  MIT                           https://github.com/spatialaudio/python-sounddevice
+PortAudio                    MIT                           https://www.portaudio.com
+cffi                         MIT                           https://github.com/python-cffi/cffi
+Python                       PSF licence                   https://www.python.org
+cx_Freeze                    PSF licence                   https://github.com/marcelotduarte/cx_Freeze
+
+Framewright itself is free for everyone under the MIT licence. You may use this package and pass it on, as long as this folder stays with it.
+Intel MKL, Intel OpenMP and DirectML may only be passed on unchanged, as a part of the app.
+
+PyAV was changed: the names of the FFmpeg files in its module _bundle were replaced, so that it uses the FFmpeg above instead of its own.
+FFmpeg is in separate files in lib\av.libs, so you can replace it with your own build of the same version.
+
+The speech models are not in the package. The app downloads them from https://huggingface.co/Systran (MIT).
+
+Qt is in separate files in lib\PySide6, so you can replace it with your own build of the same version.

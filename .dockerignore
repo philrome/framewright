@@ -1,0 +1,6 @@
+.venv
+Video_Marketing
+build
+dist
+installer/vendor/*win64*
+**/__pycache__
