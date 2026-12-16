@@ -1,0 +1,106 @@
+# Makes a release with the packages for Windows, Mac and Linux, and the container. Start it with a tag:   git tag v0.16.1 && git push origin v0.16.1
+# Files go straight into a draft release, which is published when all of them are there.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  packages: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          grep -qF "VERSION = \"${GITHUB_REF_NAME#v}\"" framewright/__init__.py || { echo "The tag is not the version in framewright/__init__.py."; exit 1; }
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "Framewright ${GITHUB_REF_NAME#v}" --notes-file docs/RELEASE.md
+
+  windows:
+    needs: draft
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m venv .venv
+          .venv/Scripts/python -m pip install --quiet -r requirements.txt
+          .venv/Scripts/python -m pip install --quiet --no-deps faster-whisper==1.2.1
+          .venv/Scripts/python installer/ffmpeg.py
+          .venv/Scripts/python installer/build.py > build.txt 2>&1 || { tail -40 build.txt; exit 1; }
+      - name: Install it and start it
+        shell: pwsh
+        run: |
+          $msi = (Get-Item dist/*.msi).FullName
+          $done = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn" -Wait -PassThru
+          if ($done.ExitCode) { throw "msiexec: $($done.ExitCode)" }
+          Start-Process "$env:LOCALAPPDATA\Programs\Framewright\Framewright.exe"
+          Start-Sleep 40
+          Get-Content "$env:LOCALAPPDATA\Framewright\log.txt"
+          if (-not (Get-Process Framewright -ErrorAction SilentlyContinue)) { throw "It is not running." }
+          if (-not (Select-String "OpenGL [0-9]" "$env:LOCALAPPDATA\Framewright\log.txt")) { throw "The window was not drawn." }
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.msi --clobber
+
+  linux:
+    needs: draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dist
+          docker build --quiet -t framewright-linux -f installer/linux/Dockerfile .
+          docker run --rm --init -v "$PWD:/src:ro" -v "$PWD/dist:/dist" framewright-linux build > build.txt 2>&1 || { tail -40 build.txt; exit 1; }
+          docker build -t app -f installer/linux/app.Dockerfile dist
+      - name: Start it
+        run: |
+          sudo apt-get install -y -qq xvfb > /dev/null
+          Xvfb :9 -screen 0 1600x900x24 -ac &
+          sleep 2
+          docker run -d --name try -e DISPLAY=:9 -v /tmp/.X11-unix:/tmp/.X11-unix app
+          sleep 25
+          docker logs try
+          docker exec try cat .local/share/Framewright/log.txt | tee log.txt
+          grep -q "OpenGL [0-9]" log.txt
+          [ "$(docker inspect -f '{{.State.Running}}' try)" = true ]
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.deb dist/*.tar.gz --clobber
+      - name: Publish the container
+        run: |
+          name="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in "${GITHUB_REF_NAME#v}" latest; do docker tag app "$name:$tag"; docker push --quiet "$name:$tag"; done
+
+  mac:
+    needs: draft
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash installer/mac.sh > build.txt 2>&1 || { tail -60 build.txt; exit 1; }
+      - name: Start it
+        run: |
+          hdiutil attach dist/*.dmg -nobrowse -mountpoint /tmp/disk
+          cp -R /tmp/disk/Framewright.app /Applications/
+          open -a /Applications/Framewright.app
+          sleep 25
+          pgrep -fl Framewright
+          grep "OpenGL [0-9]" ~/Library/"Application Support"/Framewright/log.txt
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.dmg --clobber
+
+  publish:
+    needs: [windows, linux, mac]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest
