@@ -14,7 +14,7 @@ if [ ! -d "$OUT/lib" ]; then
   git clone --quiet --depth 1 --branch "$FFMPEG" https://github.com/FFmpeg/FFmpeg.git build-mac/source
   (cd build-mac/source
    export PKG_CONFIG_PATH="$(brew --prefix)/lib/pkgconfig"
-   ./configure --disable-autodetect --enable-zlib --enable-bzlib --enable-iconv --enable-securetransport --prefix="$OUT" --enable-shared --disable-static --disable-programs --disable-doc --disable-debug \
+   ./configure --disable-autodetect --enable-zlib --enable-bzlib --enable-securetransport --prefix="$OUT" --enable-shared --disable-static --disable-programs --disable-doc --disable-debug \
      --enable-videotoolbox --enable-audiotoolbox --enable-libmp3lame --enable-libopus --enable-libsvtav1 --enable-libdav1d --enable-libvpx --enable-libopenh264 --enable-libkvazaar \
      --extra-cflags="-I$(brew --prefix)/include" --extra-ldflags="-L$(brew --prefix)/lib"
    make -j"$(sysctl -n hw.ncpu)" >/dev/null && make install >/dev/null)
