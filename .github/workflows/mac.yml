@@ -1,25 +1,68 @@
-# Builds and tests Framewright for Macs with an Apple chip. Start it under Actions > Mac > Run workflow.
+# Builds and tests Framewright for Macs with an Apple chip. Runs when the branch "mac" is updated, or under Actions > Mac > Run workflow.
+# The package is under "Artifacts" of the run. What happened is also written to the branch "mac-result".
 name: Mac
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ["framewright/**", "installer/**", "tests/**", "requirements.txt", ".github/workflows/mac.yml"]
+    branches: [mac]
+concurrency:
+  group: mac
+  cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write   # for the branch mac-result
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash   # with pipefail, so a failing build is not hidden by tee
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            build-mac/ffmpeg
+            ~/Library/Caches/pip
+          key: ffmpeg-${{ hashFiles('installer/mac.sh', 'requirements.txt') }}
+          restore-keys: ffmpeg-
       - name: FFmpeg with every encoder, for the test videos only
-        run: brew install ffmpeg
+        run: brew install --quiet ffmpeg
       - name: Build and test
-        run: bash installer/mac.sh test
+        run: |
+          mkdir result
+          bash installer/mac.sh test 2>&1 | tee result/build.txt
+      - name: Start the app from the package
+        if: success() || failure()
+        run: |
+          ls -la dist
+          hdiutil attach dist/*.dmg -nobrowse -mountpoint /tmp/disk
+          cp -R /tmp/disk/Framewright.app /Applications/
+          # Away with everything it could have borrowed from this Mac.
+          sudo mv /opt/homebrew /opt/homebrew-away
+          mv build-mac build-mac-away; mv .venv venv-away
+          { find /Applications/Framewright.app -type f \( -name '*.dylib' -o -name '*.so' -o -name Framewright \) -exec otool -L {} + | grep -E "^[[:space:]]+(/opt|/Users|/usr/local)" | sort | uniq -c || true; } > result/outside.txt
+          open -a /Applications/Framewright.app
+          sleep 25
+          screencapture -x result/app.png || true
+          pgrep -fl Framewright > result/running.txt || echo "not running" > result/running.txt
+          cp ~/Library/"Application Support"/Framewright/log.txt result/log.txt || true
+          cp ~/Library/Logs/DiagnosticReports/Framewright* result/ || true
+          /Applications/Framewright.app/Contents/MacOS/Framewright > result/said.txt 2>&1 & sleep 10; kill $! || true
+      - name: Write down what happened
+        if: always()
+        run: |
+          [ -d /opt/homebrew-away ] && sudo mv /opt/homebrew-away /opt/homebrew
+          ls -la dist > result/packages.txt 2>&1 || true
+          cd result
+          git init -q -b mac-result
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Mac build of ${{ github.sha }}: ${{ job.status }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64)" push -q -f "https://github.com/${{ github.repository }}.git" mac-result
       - uses: actions/upload-artifact@v4
         if: always()
         with:

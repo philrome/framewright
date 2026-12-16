@@ -10,6 +10,7 @@ import av
 import moderngl
 import numpy as np
 import pytest
+from PySide6.QtGui import QSurfaceFormat
 from PySide6.QtWidgets import QApplication
 
 from framewright import system
@@ -22,6 +23,10 @@ BITS = 10
 
 @pytest.fixture(scope="session")
 def app():
+    surface = QSurfaceFormat()  # as in __main__.py; a Mac gives OpenGL 2.1 to who does not ask
+    surface.setVersion(3, 3)
+    surface.setProfile(QSurfaceFormat.OpenGLContextProfile.CoreProfile)
+    QSurfaceFormat.setDefaultFormat(surface)
     made = QApplication.instance() or QApplication([])
     system.load_fonts()
     return made
