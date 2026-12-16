@@ -40,6 +40,11 @@ It writes `dist/Framewright-<version>-win64.msi`. For Linux, see the first lines
 installed version. Installers are not signed, so Windows warns the people you
 give one to. It may be shared freely: see "Licence".
 
+## Release
+
+Write what is new in `docs/RELEASE.md`, then push a tag with the version, such as `v0.16.1`. `.github/workflows/release.yml` builds and starts the
+packages for Windows, Mac and Linux and the container, and publishes them once all of them work. Its report is in the branch `release-result`.
+
 ## Licence
 
 Framewright is free for everyone to use, share and change, under the [MIT licence](LICENSE). The parts made by others keep their own licences, which
