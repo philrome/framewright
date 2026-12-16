@@ -246,7 +246,7 @@ class CropDialog(QDialog):
         self.time, self.result = QLabel(), QLabel()
         self.result.setProperty("role", "dim")
         reset = QPushButton("Reset", autoDefault=False)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel, self)
         apply = buttons.addButton("Apply crop", QDialogButtonBox.ButtonRole.AcceptRole)
         apply.setDefault(True)
 

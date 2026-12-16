@@ -58,7 +58,7 @@ class ExportDialog(QDialog):
                              ("Frame rate", self.rate), ("Video", self.codec), ("Video quality", self.mbps),
                              ("Sound quality", self.audio), ("", self.hardware)):
             form.addRow(label, field)
-        buttons = QDialogButtonBox()
+        buttons = QDialogButtonBox(self)  # its window has to be known before setDefault
         buttons.addButton("Export", QDialogButtonBox.ButtonRole.AcceptRole).setDefault(True)
         buttons.addButton(QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self._accept)

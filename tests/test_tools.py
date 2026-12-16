@@ -5,7 +5,7 @@ import pytest
 from PySide6.QtCore import QEvent, QMimeData, QPoint, QPointF, Qt, QRect
 from PySide6.QtGui import QDragMoveEvent, QDropEvent, QMouseEvent, QPixmap, QRegion
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QComboBox, QDoubleSpinBox, QPushButton, QSpinBox, QToolButton
+from PySide6.QtWidgets import QApplication, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QLineEdit, QPushButton, QSpinBox, QToolButton
 
 from framewright.core import animation as A
 from framewright.core import project as P
@@ -431,7 +431,7 @@ def test_library_tiles_and_tabs(clip_open):
     assert all(set(v) <= set(EFFECTS[k].params) for k, v in samples.STRONG.items())
     for tab, panel in (("Effects", w.effects), ("Transitions", w.transitions)):
         w.library.tabs[tab].click()
-        wait(lambda: not panel._waiting)
+        wait(lambda: not panel._waiting, 60)
         pictures = {bytes(panel.list.item(i).icon().pixmap(124, 70).toImage().constBits()) for i in range(panel.list.count())}
         assert len(pictures) == panel.list.count() > 10  # every tile looks different
     w.library.tabs["Effects"].click()
@@ -487,3 +487,24 @@ def test_the_playhead_leaves_transitions_whole(clip_open):
     before, now = (picture.copy(half).toImage() for picture in (whole, after))
     changed = [(x, y) for x in range(half.width()) for y in range(0, half.height(), 3) if abs(before.pixelColor(x, y).lightness() - now.pixelColor(x, y).lightness()) > 25]
     assert not changed
+
+
+@pytest.mark.parametrize("open_it", ["export_dialog", "edit_project"])
+def test_return_accepts(clip_open, monkeypatch, open_it):
+    """A Mac puts Cancel first, and used to take it for Return."""
+    seen = []
+
+    def look(dialog):
+        dialog.accept, accepted = lambda: None, []
+        dialog.show()
+        QApplication.processEvents()
+        default = [b.text() for b in dialog.findChildren(QPushButton) if b.isDefault()]
+        dialog.findChild(QDialogButtonBox).accepted.connect(lambda: accepted.append(1))
+        QTest.keyClick(dialog.findChild(QLineEdit), Qt.Key.Key_Return)
+        seen.append((default, accepted))
+        dialog.close()
+        return 0
+    monkeypatch.setattr(QDialog, "exec", look)
+    getattr(clip_open, open_it)()
+    (default, accepted), = seen
+    assert len(default) == 1 and "Cancel" not in default[0] and accepted

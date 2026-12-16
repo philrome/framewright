@@ -35,7 +35,7 @@ class CaptionsDialog(QDialog):
             row.addWidget(copy)
             other = QLabel("If you already have subtitles, use Import subtitles instead.", wordWrap=True)
             other.setProperty("role", "dim")
-            buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+            buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
             buttons.rejected.connect(self.reject)
             layout.addWidget(text)
             layout.addLayout(row)
@@ -66,7 +66,7 @@ class CaptionsDialog(QDialog):
         note = QLabel("A model is downloaded once, from huggingface.co. After that it works without internet. Your sound stays on this computer. "
                       "Names and unclear speech can come out wrong, so read the captions through.", wordWrap=True)
         note.setProperty("role", "dim")
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel, self)
         buttons.addButton("Make captions", QDialogButtonBox.ButtonRole.AcceptRole).setDefault(True)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)

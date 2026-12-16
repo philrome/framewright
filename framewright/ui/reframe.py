@@ -28,7 +28,7 @@ class ReframeDialog(QDialog):
         form.addRow("Shape", self.shape)
         form.addRow("Videos and photos", self.mode)
         form.addRow("Frame size", self.result_)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel, self)
         self.ok = buttons.addButton("Change shape", QDialogButtonBox.ButtonRole.AcceptRole)
         self.ok.setDefault(True)
         buttons.accepted.connect(self.accept)

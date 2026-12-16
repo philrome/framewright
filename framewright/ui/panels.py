@@ -531,7 +531,7 @@ class ShortcutsDialog(QDialog):
                 QTreeWidgetItem(group, list(row))
             group.setExpanded(True)
         tree.resizeColumnToContents(0)
-        close = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        close = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
         close.rejected.connect(self.reject)
         layout = QVBoxLayout(self)
         layout.addWidget(tree)
@@ -570,7 +570,7 @@ class ProjectDialog(QDialog):
         form.addRow("Shape", self.preset)
         form.addRow("Frame size", size)
         form.addRow("Frame rate", self.rate)
-        buttons = QDialogButtonBox()
+        buttons = QDialogButtonBox(self)  # its window has to be known before setDefault
         ok = buttons.addButton(accept, QDialogButtonBox.ButtonRole.AcceptRole)
         ok.setDefault(True)
         buttons.addButton(QDialogButtonBox.StandardButton.Cancel)
