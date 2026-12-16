@@ -2,8 +2,8 @@
 from dataclasses import replace
 
 import pytest
-from PySide6.QtCore import QEvent, QMimeData, QPoint, QPointF, Qt
-from PySide6.QtGui import QDragMoveEvent, QDropEvent, QMouseEvent
+from PySide6.QtCore import QEvent, QMimeData, QPoint, QPointF, Qt, QRect
+from PySide6.QtGui import QDragMoveEvent, QDropEvent, QMouseEvent, QPixmap, QRegion
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QComboBox, QDoubleSpinBox, QPushButton, QSpinBox, QToolButton
 
@@ -468,3 +468,22 @@ def test_a_drag_ends_when_its_clip_goes_away(clip_open):
         assert bool(c._drag) == (take == "pan")  # moving the view needs no clip
         QTest.mouseRelease(c, button, NONE, point.toPoint())
     assert w.project.tracks == tracks
+
+
+def test_the_playhead_leaves_transitions_whole(clip_open):
+    """Only a strip around the playhead is painted again, and half of a transition lies before the clip it belongs to."""
+    w = clip_open
+    go(w, 60)
+    key(w, Qt.Key.Key_S)
+    w._drop_effect("transition dissolve", next(t for t in w.project.tracks if t.name == "V1").clips[1].id, "intro")
+    go(w, 0)
+    view = w.timeline.viewport()
+    whole = view.grab()
+    after, cut = QPixmap(whole), int(w.timeline._x(60))
+    for x in range(int(w.timeline._x(40)), cut, 8):
+        strip = QRect(x - 8, 0, 17, view.height())
+        view.render(after, strip.topLeft(), QRegion(strip))
+    half = QRect(int(w.timeline._x(40)), 0, cut - int(w.timeline._x(40)) - 2, view.height())
+    before, now = (picture.copy(half).toImage() for picture in (whole, after))
+    changed = [(x, y) for x in range(half.width()) for y in range(0, half.height(), 3) if abs(before.pixelColor(x, y).lightness() - now.pixelColor(x, y).lightness()) > 25]
+    assert not changed

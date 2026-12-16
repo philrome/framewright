@@ -235,6 +235,7 @@ class Timeline(QAbstractScrollArea):
             for clip in track.clips[first:]:
                 left, width_px = origin + clip.start * self.zoom, clip.length * self.zoom
                 if left > area.right():
+                    self._paint_transitions(p, track, clip, y)  # half of it can lie before the clip
                     break
                 if width_px >= 4:
                     self._paint_clip(p, track, clip, y, area)
