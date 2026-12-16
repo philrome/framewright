@@ -58,6 +58,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p dist
+          docker logout  # the public Ubuntu needs no login, and the one set up on these computers may be refused
           docker build --quiet -t framewright-linux -f installer/linux/Dockerfile .
           docker run --rm --init -v "$PWD:/src:ro" -v "$PWD/dist:/dist" framewright-linux build > build.txt 2>&1 || { tail -40 build.txt; exit 1; }
           docker build -t app -f installer/linux/app.Dockerfile dist
@@ -135,7 +136,7 @@ jobs:
       - run: |
           mkdir result && cd result
           gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | "\(.name) \(.conclusion) \(.started_at) \(.completed_at)"' > jobs.txt
-          for id in $(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.name != "report") | .id'); do gh api "repos/$GH_REPO/actions/jobs/$id/logs" | tail -150 > "$id.txt" || true; done
+          for id in $(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.name != "report") | .id'); do gh api "repos/$GH_REPO/actions/jobs/$id/logs" > all.txt 2> "$id.txt" || true; tail -150 all.txt >> "$id.txt"; rm all.txt; done
           gh release view "$GITHUB_REF_NAME" --json isDraft,name,url,assets --jq '.name, .url, "draft: \(.isDraft)", (.assets[] | "\(.size) \(.name)")' > release.txt 2>&1 || true
           git init -q -b release-result
           git config user.name "github-actions[bot]"
