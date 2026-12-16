@@ -1,0 +1,149 @@
+﻿2026-12-16T21:40:15.5597881Z Current runner version: '2.338.2'
+2026-12-16T21:40:15.5635203Z ##[group]Runner Image Provisioner
+2026-12-16T21:40:15.5636546Z Hosted Compute Agent
+2026-12-16T21:40:15.5637681Z Version: 20261111.635
+2026-12-16T21:40:15.5638866Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T21:40:15.5640205Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T21:40:15.5641514Z Worker ID: {1d7c4338-dc7f-4e5b-98ba-68bb59944f16}
+2026-12-16T21:40:15.5642863Z Region: westus
+2026-12-16T21:40:15.5644330Z Cloud: Azure
+2026-12-16T21:40:15.5645409Z ##[endgroup]
+2026-12-16T21:40:15.5648094Z ##[group]Operating System
+2026-12-16T21:40:15.5649267Z Ubuntu
+2026-12-16T21:40:15.5650218Z 24.04.5
+2026-12-16T21:40:15.5651280Z LTS
+2026-12-16T21:40:15.5652262Z ##[endgroup]
+2026-12-16T21:40:15.5653447Z ##[group]Runner Image
+2026-12-16T21:40:15.5654801Z Image: ubuntu-24.04
+2026-12-16T21:40:15.5655871Z Version: 20261129.29.1
+2026-12-16T21:40:15.5658175Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-16T21:40:15.5660959Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-16T21:40:15.5662841Z ##[endgroup]
+2026-12-16T21:40:15.5665182Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T21:40:15.5668132Z Contents: write
+2026-12-16T21:40:15.5669095Z Metadata: read
+2026-12-16T21:40:15.5670122Z Packages: write
+2026-12-16T21:40:15.5671047Z ##[endgroup]
+2026-12-16T21:40:15.5674266Z Secret source: Actions
+2026-12-16T21:40:15.5676004Z Cache mode: write
+2026-12-16T21:40:15.5677140Z Prepare workflow directory
+2026-12-16T21:40:15.6532306Z Prepare all required actions
+2026-12-16T21:40:15.6685242Z Getting action download info
+2026-12-16T21:40:16.1210317Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T21:40:16.3642868Z Complete job name: draft
+2026-12-16T21:40:16.4538773Z ##[group]Run actions/checkout@v4
+2026-12-16T21:40:16.4539661Z with:
+2026-12-16T21:40:16.4540113Z   repository: philrome/framewright
+2026-12-16T21:40:16.4544487Z   token: ***
+2026-12-16T21:40:16.4544933Z   ssh-strict: true
+2026-12-16T21:40:16.4545378Z   ssh-user: git
+2026-12-16T21:40:16.4545826Z   persist-credentials: true
+2026-12-16T21:40:16.4546313Z   clean: true
+2026-12-16T21:40:16.4546755Z   sparse-checkout-cone-mode: true
+2026-12-16T21:40:16.4547379Z   fetch-depth: 1
+2026-12-16T21:40:16.4547835Z   fetch-tags: false
+2026-12-16T21:40:16.4548281Z   show-progress: true
+2026-12-16T21:40:16.4548727Z   lfs: false
+2026-12-16T21:40:16.4549145Z   submodules: false
+2026-12-16T21:40:16.4549598Z   set-safe-directory: true
+2026-12-16T21:40:16.4550117Z   allow-unsafe-pr-checkout: false
+2026-12-16T21:40:16.4550941Z env:
+2026-12-16T21:40:16.4555175Z   GH_TOKEN: ***
+2026-12-16T21:40:16.4555665Z   GH_REPO: philrome/framewright
+2026-12-16T21:40:16.4556188Z ##[endgroup]
+2026-12-16T21:40:16.7506824Z Syncing repository: philrome/framewright
+2026-12-16T21:40:16.7517544Z ##[group]Getting Git version info
+2026-12-16T21:40:16.7519402Z Working directory is '/home/runner/work/framewright/framewright'
+2026-12-16T21:40:16.7521967Z [command]/usr/bin/git version
+2026-12-16T21:40:16.7594434Z git version 2.56.1
+2026-12-16T21:40:16.7616619Z ##[endgroup]
+2026-12-16T21:40:16.7657061Z Temporarily overriding HOME='/home/runner/work/_temp/6b403ed1-fa29-43b1-9b55-bbabbbd363bb' before making global git config changes
+2026-12-16T21:40:16.7674711Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T21:40:16.7693570Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/framewright/framewright
+2026-12-16T21:40:16.7834926Z Deleting the contents of '/home/runner/work/framewright/framewright'
+2026-12-16T21:40:16.7837464Z ##[group]Initializing the repository
+2026-12-16T21:40:16.7840211Z [command]/usr/bin/git init /home/runner/work/framewright/framewright
+2026-12-16T21:40:16.7975310Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T21:40:16.7977916Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T21:40:16.7980179Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T21:40:16.8000500Z hint: call:
+2026-12-16T21:40:16.8013160Z hint:
+2026-12-16T21:40:16.8014684Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T21:40:16.8016023Z hint:
+2026-12-16T21:40:16.8017265Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T21:40:16.8019255Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T21:40:16.8021143Z hint:
+2026-12-16T21:40:16.8022135Z hint: 	git branch -m <name>
+2026-12-16T21:40:16.8023563Z hint:
+2026-12-16T21:40:16.8024962Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T21:40:16.8027316Z Initialized empty Git repository in /home/runner/work/framewright/framewright/.git/
+2026-12-16T21:40:16.8034890Z [command]/usr/bin/git remote add origin https://github.com/philrome/framewright
+2026-12-16T21:40:16.8130912Z ##[endgroup]
+2026-12-16T21:40:16.8137917Z ##[group]Disabling automatic garbage collection
+2026-12-16T21:40:16.8139550Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T21:40:16.9392607Z ##[endgroup]
+2026-12-16T21:40:16.9397583Z ##[group]Setting up auth
+2026-12-16T21:40:16.9399533Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T21:40:16.9407057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T21:40:16.9416110Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T21:40:16.9422615Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T21:40:16.9656171Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T21:40:16.9697152Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T21:40:16.9960660Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T21:40:17.0022552Z ##[endgroup]
+2026-12-16T21:40:17.0024731Z ##[group]Fetching the repository
+2026-12-16T21:40:17.0036625Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9abcd5ef495c14e1d55e0c615e55c16eca8e763d:refs/tags/v0.16.1
+2026-12-16T21:40:18.2047281Z From https://github.com/philrome/framewright
+2026-12-16T21:40:18.2055311Z  * [new ref]         9abcd5ef495c14e1d55e0c615e55c16eca8e763d -> v0.16.1
+2026-12-16T21:40:18.2068209Z ##[endgroup]
+2026-12-16T21:40:18.2070441Z ##[group]Determining the checkout info
+2026-12-16T21:40:18.2072774Z ##[endgroup]
+2026-12-16T21:40:18.2074640Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T21:40:18.2146125Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T21:40:18.2193705Z ##[group]Checking out the ref
+2026-12-16T21:40:18.2241462Z [command]/usr/bin/git checkout --progress --force refs/tags/v0.16.1
+2026-12-16T21:40:18.4694281Z Note: switching to 'refs/tags/v0.16.1'.
+2026-12-16T21:40:18.4709202Z 
+2026-12-16T21:40:18.4714098Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-16T21:40:18.4752513Z changes and commit them, and you can discard any commits you make in this
+2026-12-16T21:40:18.4773550Z state without impacting any branches by switching back to a branch.
+2026-12-16T21:40:18.4788616Z 
+2026-12-16T21:40:18.4798418Z If you want to create a new branch to retain commits you create, you may
+2026-12-16T21:40:18.4830243Z do so (now or later) by using -c with the switch command. Example:
+2026-12-16T21:40:18.4843683Z 
+2026-12-16T21:40:18.4857908Z   git switch -c <new-branch-name>
+2026-12-16T21:40:18.4873959Z 
+2026-12-16T21:40:18.4874460Z Or undo this operation with:
+2026-12-16T21:40:18.4875152Z 
+2026-12-16T21:40:18.4875577Z   git switch -
+2026-12-16T21:40:18.4876428Z 
+2026-12-16T21:40:18.4877503Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-16T21:40:18.4878460Z 
+2026-12-16T21:40:18.4878960Z HEAD is now at 9abcd5e Logs in the report of the release
+2026-12-16T21:40:18.4881624Z ##[endgroup]
+2026-12-16T21:40:18.4882573Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T21:40:18.4883123Z 9abcd5ef495c14e1d55e0c615e55c16eca8e763d
+2026-12-16T21:40:18.5098747Z ##[group]Run grep -qF "VERSION = \"${GITHUB_REF_NAME#v}\"" framewright/__init__.py || { echo "The tag is not the version in framewright/__init__.py."; exit 1; }
+2026-12-16T21:40:18.5099850Z [36;1mgrep -qF "VERSION = \"${GITHUB_REF_NAME#v}\"" framewright/__init__.py || { echo "The tag is not the version in framewright/__init__.py."; exit 1; }[0m
+2026-12-16T21:40:18.5100986Z [36;1mgh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "Framewright ${GITHUB_REF_NAME#v}" --notes-file docs/RELEASE.md[0m
+2026-12-16T21:40:18.5149598Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T21:40:18.5149989Z env:
+2026-12-16T21:40:18.5152946Z   GH_TOKEN: ***
+2026-12-16T21:40:18.5153373Z   GH_REPO: philrome/framewright
+2026-12-16T21:40:18.5153667Z ##[endgroup]
+2026-12-16T21:40:19.0776897Z Post job cleanup.
+2026-12-16T21:40:19.2394071Z [command]/usr/bin/git version
+2026-12-16T21:40:19.2632762Z git version 2.56.1
+2026-12-16T21:40:19.3094529Z Temporarily overriding HOME='/home/runner/work/_temp/f00a2efa-caaf-4485-9b12-0f10435b2b46' before making global git config changes
+2026-12-16T21:40:19.3124134Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T21:40:19.3137518Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/framewright/framewright
+2026-12-16T21:40:19.3411219Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T21:40:19.3784596Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T21:40:19.4275390Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T21:40:19.4331765Z http.https://github.com/.extraheader
+2026-12-16T21:40:19.4374300Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T21:40:19.4535081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T21:40:19.5150163Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T21:40:19.5215416Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T21:40:19.5664201Z Cleaning up orphan processes
+2026-12-16T21:40:19.6128234Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

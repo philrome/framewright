@@ -1,0 +1,150 @@
+2026-12-16T21:40:33.2664403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T21:40:33.4091135Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T21:40:33.4119603Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T21:40:33.4263855Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T21:40:33.4289505Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T21:40:33.4432496Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T21:40:33.4460771Z ##[endgroup]
+2026-12-16T21:40:33.4461555Z ##[group]Fetching the repository
+2026-12-16T21:40:33.4473627Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9abcd5ef495c14e1d55e0c615e55c16eca8e763d:refs/tags/v0.16.1
+2026-12-16T21:40:34.9687722Z From https://github.com/philrome/framewright
+2026-12-16T21:40:34.9698162Z  * [new ref]         9abcd5ef495c14e1d55e0c615e55c16eca8e763d -> v0.16.1
+2026-12-16T21:40:34.9717889Z ##[endgroup]
+2026-12-16T21:40:34.9718761Z ##[group]Determining the checkout info
+2026-12-16T21:40:34.9719450Z ##[endgroup]
+2026-12-16T21:40:34.9730977Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T21:40:34.9775309Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T21:40:34.9798579Z ##[group]Checking out the ref
+2026-12-16T21:40:34.9802232Z [command]/usr/bin/git checkout --progress --force refs/tags/v0.16.1
+2026-12-16T21:40:35.2183315Z Note: switching to 'refs/tags/v0.16.1'.
+2026-12-16T21:40:35.2183659Z 
+2026-12-16T21:40:35.2183881Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-16T21:40:35.2184372Z changes and commit them, and you can discard any commits you make in this
+2026-12-16T21:40:35.2184937Z state without impacting any branches by switching back to a branch.
+2026-12-16T21:40:35.2185203Z 
+2026-12-16T21:40:35.2185435Z If you want to create a new branch to retain commits you create, you may
+2026-12-16T21:40:35.2185973Z do so (now or later) by using -c with the switch command. Example:
+2026-12-16T21:40:35.2186236Z 
+2026-12-16T21:40:35.2186395Z   git switch -c <new-branch-name>
+2026-12-16T21:40:35.2186854Z 
+2026-12-16T21:40:35.2186978Z Or undo this operation with:
+2026-12-16T21:40:35.2187210Z 
+2026-12-16T21:40:35.2187333Z   git switch -
+2026-12-16T21:40:35.2188190Z 
+2026-12-16T21:40:35.2188442Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-16T21:40:35.2188808Z 
+2026-12-16T21:40:35.2189033Z HEAD is now at 9abcd5e Logs in the report of the release
+2026-12-16T21:40:35.2266278Z ##[endgroup]
+2026-12-16T21:40:35.2297701Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T21:40:35.2322963Z 9abcd5ef495c14e1d55e0c615e55c16eca8e763d
+2026-12-16T21:40:35.2506635Z ##[group]Run mkdir -p dist
+2026-12-16T21:40:35.2507083Z [36;1mmkdir -p dist[0m
+2026-12-16T21:40:35.2507523Z [36;1mdocker logout  # the public Ubuntu needs no login, and the one set up on these computers may be refused[0m
+2026-12-16T21:40:35.2508055Z [36;1mdocker build --quiet -t framewright-linux -f installer/linux/Dockerfile .[0m
+2026-12-16T21:40:35.2508633Z [36;1mdocker run --rm --init -v "$PWD:/src:ro" -v "$PWD/dist:/dist" framewright-linux build > build.txt 2>&1 || { tail -40 build.txt; exit 1; }[0m
+2026-12-16T21:40:35.2509187Z [36;1mdocker build -t app -f installer/linux/app.Dockerfile dist[0m
+2026-12-16T21:40:35.8902271Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T21:40:35.8902935Z env:
+2026-12-16T21:40:35.8904989Z   GH_TOKEN: ***
+2026-12-16T21:40:35.8905284Z   GH_REPO: philrome/framewright
+2026-12-16T21:40:35.8905537Z ##[endgroup]
+2026-12-16T21:40:37.4183778Z Removing login credentials for https://index.docker.io/v1/
+2026-12-16T21:44:32.4896812Z sha256:b209908f54c37b0ed74c5ad015b44394de7fa4ee1d0e095131b73f518dabf45d
+2026-12-16T21:48:22.4385823Z #0 building with "default" instance using docker driver
+2026-12-16T21:48:22.4388300Z 
+2026-12-16T21:48:22.4388632Z #1 [internal] load build definition from app.Dockerfile
+2026-12-16T21:48:22.4389315Z #1 transferring dockerfile: 1.18kB done
+2026-12-16T21:48:22.4389758Z #1 DONE 0.0s
+2026-12-16T21:48:22.4390190Z 
+2026-12-16T21:48:22.4390475Z #2 [internal] load metadata for docker.io/library/ubuntu:24.04
+2026-12-16T21:48:22.6582921Z #2 DONE 0.4s
+2026-12-16T21:48:22.7714388Z 
+2026-12-16T21:48:22.7715408Z #3 [internal] load .dockerignore
+2026-12-16T21:48:22.7715959Z #3 transferring context: 2B done
+2026-12-16T21:48:22.7716667Z #3 DONE 0.0s
+2026-12-16T21:48:22.7716856Z 
+2026-12-16T21:48:22.7717423Z #4 [stage-0 1/3] FROM docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+2026-12-16T21:48:22.7718092Z #4 CACHED
+2026-12-16T21:48:22.7718367Z 
+2026-12-16T21:48:22.7718583Z #5 [internal] load build context
+2026-12-16T21:48:24.6772331Z #5 transferring context: 509.20MB 2.0s done
+2026-12-16T21:48:24.8293300Z #5 DONE 2.0s
+2026-12-16T21:48:24.8293972Z 
+2026-12-16T21:48:24.8294903Z #6 [stage-0 2/3] RUN --mount=type=bind,target=/packages apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/framewright_*_amd64.deb libgl1-mesa-dri libglx-mesa0 espeak-ng     && rm -rf /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local
+2026-12-16T21:48:25.0532859Z #6 0.375 Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-16T21:48:25.2690602Z #6 0.440 Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+2026-12-16T21:48:25.6605096Z #6 0.982 Get:3 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+2026-12-16T21:48:26.0188992Z #6 1.340 Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-16T21:48:26.2418694Z #6 1.563 Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-16T21:48:26.3988991Z #6 1.720 Get:6 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+2026-12-16T21:48:26.5831741Z #6 1.722 Get:7 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1618 kB]
+2026-12-16T21:48:26.5833364Z #6 1.781 Get:8 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1639 kB]
+2026-12-16T21:48:26.5834908Z #6 1.904 Get:9 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+2026-12-16T21:48:51.0024396Z #6 26.32 Get:10 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+2026-12-16T21:48:55.8898740Z #6 31.21 Get:11 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+2026-12-16T21:48:56.2492043Z #6 31.57 Get:12 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+2026-12-16T21:48:56.4211124Z #6 31.74 Ign:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+2026-12-16T21:48:56.4212229Z #6 31.74 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
+2026-12-16T21:49:01.9287305Z #6 37.25 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2234 kB]
+2026-12-16T21:49:08.1624241Z #6 43.48 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
+2026-12-16T21:49:08.3461091Z #6 43.58 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+2026-12-16T21:49:08.3462015Z #6 43.67 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+2026-12-16T21:49:08.4715644Z #6 43.79 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+2026-12-16T21:49:08.6294750Z #6 43.79 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1915 kB]
+2026-12-16T21:49:08.6295856Z #6 43.79 Err:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+2026-12-16T21:49:08.6296684Z #6 43.79   File has unexpected size (1915025 != 1915045). Mirror sync in progress? [IP: 91.189.91.83 80]
+2026-12-16T21:49:08.6297260Z #6 43.79   Hashes of expected file:
+2026-12-16T21:49:08.6297827Z #6 43.79    - Filesize:1915045 [weak]
+2026-12-16T21:49:08.6298385Z #6 43.79    - SHA256:c2eabc4d8ae86b5d217c1ebed8e8896bc9b80eb481bd770a232abd83c616c865
+2026-12-16T21:49:08.6299112Z #6 43.79    - SHA1:4d54209261d63e542f455f6936ede0d319534512 [weak]
+2026-12-16T21:49:08.6299657Z #6 43.79    - MD5Sum:a85449a9b256a2d42920c5888d819260 [weak]
+2026-12-16T21:49:08.6300399Z #6 43.79   Release file created at: Wed, 16 Dec 2026 15:39:10 +0000
+2026-12-16T21:49:08.6300985Z #6 43.80 Fetched 32.9 MB in 44s (754 kB/s)
+2026-12-16T21:49:09.0482152Z #6 43.80 Reading package lists...
+2026-12-16T21:49:09.0984987Z #6 44.38 E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1915025 != 1915045). Mirror sync in progress? [IP: 91.189.91.83 80]
+2026-12-16T21:49:09.0993028Z #6 44.38    Hashes of expected file:
+2026-12-16T21:49:09.0993601Z #6 44.38     - Filesize:1915045 [weak]
+2026-12-16T21:49:09.0994239Z #6 44.38     - SHA256:c2eabc4d8ae86b5d217c1ebed8e8896bc9b80eb481bd770a232abd83c616c865
+2026-12-16T21:49:09.0994943Z #6 44.38     - SHA1:4d54209261d63e542f455f6936ede0d319534512 [weak]
+2026-12-16T21:49:09.0995445Z #6 44.38     - MD5Sum:a85449a9b256a2d42920c5888d819260 [weak]
+2026-12-16T21:49:09.0995992Z #6 44.38    Release file created at: Wed, 16 Dec 2026 15:39:10 +0000
+2026-12-16T21:49:09.0996704Z #6 44.38 E: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-12-16T21:49:09.1002022Z #6 ERROR: process "/bin/sh -c apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/framewright_*_amd64.deb libgl1-mesa-dri libglx-mesa0 espeak-ng     && rm -rf /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local" did not complete successfully: exit code: 100
+2026-12-16T21:49:09.1006360Z ------
+2026-12-16T21:49:09.1008476Z  > [stage-0 2/3] RUN --mount=type=bind,target=/packages apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/framewright_*_amd64.deb libgl1-mesa-dri libglx-mesa0 espeak-ng     && rm -rf /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local:
+2026-12-16T21:49:09.1017822Z 43.79 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+2026-12-16T21:49:09.1018270Z 
+2026-12-16T21:49:09.1018939Z 44.38 E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1915025 != 1915045). Mirror sync in progress? [IP: 91.189.91.83 80]
+2026-12-16T21:49:09.1020001Z 44.38    Hashes of expected file:
+2026-12-16T21:49:09.1020412Z 44.38     - Filesize:1915045 [weak]
+2026-12-16T21:49:09.1021139Z 44.38     - SHA256:c2eabc4d8ae86b5d217c1ebed8e8896bc9b80eb481bd770a232abd83c616c865
+2026-12-16T21:49:09.1021769Z 44.38     - SHA1:4d54209261d63e542f455f6936ede0d319534512 [weak]
+2026-12-16T21:49:09.1022251Z 44.38     - MD5Sum:a85449a9b256a2d42920c5888d819260 [weak]
+2026-12-16T21:49:09.1022730Z 44.38    Release file created at: Wed, 16 Dec 2026 15:39:10 +0000
+2026-12-16T21:49:09.1023348Z 44.38 E: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-12-16T21:49:09.1024149Z ------
+2026-12-16T21:49:09.1026726Z app.Dockerfile:10
+2026-12-16T21:49:09.1027139Z --------------------
+2026-12-16T21:49:09.1027529Z    9 |     ENV LANG=C.UTF-8
+2026-12-16T21:49:09.1028432Z   10 | >>> RUN --mount=type=bind,target=/packages apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/framewright_*_amd64.deb libgl1-mesa-dri libglx-mesa0 espeak-ng \
+2026-12-16T21:49:09.1029611Z   11 | >>>     && rm -rf /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local
+2026-12-16T21:49:09.1030567Z   12 |     USER editor
+2026-12-16T21:49:09.1030931Z --------------------
+2026-12-16T21:49:09.1032443Z ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/framewright_*_amd64.deb libgl1-mesa-dri libglx-mesa0 espeak-ng     && rm -rf /var/lib/apt/lists/* && useradd -m editor && install -d -o editor -g editor /home/editor/Videos /home/editor/.local" did not complete successfully: exit code: 100
+2026-12-16T21:49:09.1155425Z ##[error]Process completed with exit code 1.
+2026-12-16T21:49:09.1309064Z Post job cleanup.
+2026-12-16T21:49:09.2129276Z [command]/usr/bin/git version
+2026-12-16T21:49:09.2130955Z git version 2.56.1
+2026-12-16T21:49:09.2134273Z Temporarily overriding HOME='/home/runner/work/_temp/68a650cf-d0e6-4507-b7a2-33b0f02fd4a7' before making global git config changes
+2026-12-16T21:49:09.2135175Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T21:49:09.2135979Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/framewright/framewright
+2026-12-16T21:49:09.2222539Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T21:49:09.2268465Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T21:49:09.2526754Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T21:49:09.2548343Z http.https://github.com/.extraheader
+2026-12-16T21:49:09.2550534Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T21:49:09.2673175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T21:49:09.2876894Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T21:49:09.2878666Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T21:49:09.3270707Z Cleaning up orphan processes
+2026-12-16T21:49:09.3507907Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,7 @@
+Framewright 0.16.1
+https://github.com/philrome/framewright/releases/tag/v0.16.1
+draft: false
+294653137 Framewright-0.16.1-linux-x64.tar.gz
+220099545 Framewright-0.16.1-mac-apple-chip.dmg
+225992704 Framewright-0.16.1-win64.msi
+214452652 framewright_0.16.1_amd64.deb

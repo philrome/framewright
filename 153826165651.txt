@@ -1,0 +1,150 @@
+2026-12-16T21:40:31.2595085Z ##[endgroup]
+2026-12-16T21:40:31.2599620Z Temporarily overriding HOME='D:\a\_temp\66348041-e8ae-42f8-a7d9-0eadfd2f684c' before making global git config changes
+2026-12-16T21:40:31.2600711Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T21:40:31.2601811Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\framewright\framewright
+2026-12-16T21:40:31.2603822Z Deleting the contents of 'D:\a\framewright\framewright'
+2026-12-16T21:40:31.2604450Z ##[group]Initializing the repository
+2026-12-16T21:40:31.2607054Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\framewright\framewright
+2026-12-16T21:40:31.2607473Z Initialized empty Git repository in D:/a/framewright/framewright/.git/
+2026-12-16T21:40:31.2608300Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/philrome/framewright
+2026-12-16T21:40:31.2609141Z ##[endgroup]
+2026-12-16T21:40:31.2609498Z ##[group]Disabling automatic garbage collection
+2026-12-16T21:40:31.2609844Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-16T21:40:31.2610553Z ##[endgroup]
+2026-12-16T21:40:31.2610841Z ##[group]Setting up auth
+2026-12-16T21:40:31.2611190Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T21:40:31.2612236Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-16T21:40:32.2565398Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T21:40:32.2824025Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-16T21:40:32.7165234Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T21:40:32.7438214Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-16T21:40:33.3279084Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-16T21:40:33.3553038Z ##[endgroup]
+2026-12-16T21:40:33.3561775Z ##[group]Fetching the repository
+2026-12-16T21:40:33.3570980Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9abcd5ef495c14e1d55e0c615e55c16eca8e763d:refs/tags/v0.16.1
+2026-12-16T21:40:36.1221824Z From https://github.com/philrome/framewright
+2026-12-16T21:40:36.1222711Z  * [new ref]         9abcd5ef495c14e1d55e0c615e55c16eca8e763d -> v0.16.1
+2026-12-16T21:40:36.1253362Z ##[endgroup]
+2026-12-16T21:40:36.1263749Z ##[group]Determining the checkout info
+2026-12-16T21:40:36.1264875Z ##[endgroup]
+2026-12-16T21:40:36.1284057Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-16T21:40:36.1677012Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-16T21:40:36.2033768Z ##[group]Checking out the ref
+2026-12-16T21:40:36.2048814Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/tags/v0.16.1
+2026-12-16T21:40:36.4640870Z Note: switching to 'refs/tags/v0.16.1'.
+2026-12-16T21:40:36.4641304Z 
+2026-12-16T21:40:36.4641909Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-16T21:40:36.4643411Z changes and commit them, and you can discard any commits you make in this
+2026-12-16T21:40:36.4644048Z state without impacting any branches by switching back to a branch.
+2026-12-16T21:40:36.4644399Z 
+2026-12-16T21:40:36.4644644Z If you want to create a new branch to retain commits you create, you may
+2026-12-16T21:40:36.4645151Z do so (now or later) by using -c with the switch command. Example:
+2026-12-16T21:40:36.4645450Z 
+2026-12-16T21:40:36.4645655Z   git switch -c <new-branch-name>
+2026-12-16T21:40:36.4645906Z 
+2026-12-16T21:40:36.4646066Z Or undo this operation with:
+2026-12-16T21:40:36.4646365Z 
+2026-12-16T21:40:36.4646505Z   git switch -
+2026-12-16T21:40:36.4646687Z 
+2026-12-16T21:40:36.4646988Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-16T21:40:36.4647412Z 
+2026-12-16T21:40:36.4647696Z HEAD is now at 9abcd5e Logs in the report of the release
+2026-12-16T21:40:36.4760609Z ##[endgroup]
+2026-12-16T21:40:36.5111111Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-16T21:40:36.5336300Z 9abcd5ef495c14e1d55e0c615e55c16eca8e763d
+2026-12-16T21:40:36.5733412Z ##[group]Run actions/setup-python@v5
+2026-12-16T21:40:36.5733816Z with:
+2026-12-16T21:40:36.5733991Z   python-version: 3.12
+2026-12-16T21:40:36.5734163Z   check-latest: false
+2026-12-16T21:40:36.5736049Z   token: ***
+2026-12-16T21:40:36.5736213Z   update-environment: true
+2026-12-16T21:40:36.5736394Z   allow-prereleases: false
+2026-12-16T21:40:36.5736562Z   freethreaded: false
+2026-12-16T21:40:36.5736714Z env:
+2026-12-16T21:40:36.5738458Z   GH_TOKEN: ***
+2026-12-16T21:40:36.5738623Z   GH_REPO: philrome/framewright
+2026-12-16T21:40:36.5738800Z ##[endgroup]
+2026-12-16T21:40:36.7166848Z (node:7452) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T21:40:36.7167794Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T21:40:36.7168790Z ##[group]Installed versions
+2026-12-16T21:40:36.7236380Z Successfully set up CPython (3.12.10)
+2026-12-16T21:40:36.7237133Z ##[endgroup]
+2026-12-16T21:40:36.7455718Z ##[group]Run python -m venv .venv
+2026-12-16T21:40:36.7456081Z [36;1mpython -m venv .venv[0m
+2026-12-16T21:40:36.7456377Z [36;1m.venv/Scripts/python -m pip install --quiet -r requirements.txt[0m
+2026-12-16T21:40:36.7456784Z [36;1m.venv/Scripts/python -m pip install --quiet --no-deps faster-whisper==1.2.1[0m
+2026-12-16T21:40:36.7457121Z [36;1m.venv/Scripts/python installer/ffmpeg.py[0m
+2026-12-16T21:40:36.7457487Z [36;1m.venv/Scripts/python installer/build.py > build.txt 2>&1 || { tail -40 build.txt; exit 1; }[0m
+2026-12-16T21:40:36.7473434Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-16T21:40:36.7473738Z env:
+2026-12-16T21:40:36.7475648Z   GH_TOKEN: ***
+2026-12-16T21:40:36.7475850Z   GH_REPO: philrome/framewright
+2026-12-16T21:40:36.7476108Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:40:36.7476464Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-16T21:40:36.7476842Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:40:36.7477141Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:40:36.7477437Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:40:36.7477672Z ##[endgroup]
+2026-12-16T21:41:14.9823938Z 
+2026-12-16T21:41:14.9825689Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-16T21:41:14.9827440Z [notice] To update, run: D:\a\framewright\framewright\.venv\Scripts\python.exe -m pip install --upgrade pip
+2026-12-16T21:41:16.8375981Z 
+2026-12-16T21:41:16.8376807Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-16T21:41:16.8377694Z [notice] To update, run: D:\a\framewright\framewright\.venv\Scripts\python.exe -m pip install --upgrade pip
+2026-12-16T21:41:21.8741571Z PyAV now uses an FFmpeg without GPL parts.
+2026-12-16T21:42:37.0408793Z ##[group]Run $msi = (Get-Item dist/*.msi).FullName
+2026-12-16T21:42:37.0409229Z [36;1m$msi = (Get-Item dist/*.msi).FullName[0m
+2026-12-16T21:42:37.0409703Z [36;1m$done = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn" -Wait -PassThru[0m
+2026-12-16T21:42:37.0410156Z [36;1mif ($done.ExitCode) { throw "msiexec: $($done.ExitCode)" }[0m
+2026-12-16T21:42:37.0410575Z [36;1mStart-Process "$env:LOCALAPPDATA\Programs\Framewright\Framewright.exe"[0m
+2026-12-16T21:42:37.0410924Z [36;1mStart-Sleep 40[0m
+2026-12-16T21:42:37.0411202Z [36;1mGet-Content "$env:LOCALAPPDATA\Framewright\log.txt"[0m
+2026-12-16T21:42:37.0411676Z [36;1mif (-not (Get-Process Framewright -ErrorAction SilentlyContinue)) { throw "It is not running." }[0m
+2026-12-16T21:42:37.0412280Z [36;1mif (-not (Select-String "OpenGL [0-9]" "$env:LOCALAPPDATA\Framewright\log.txt")) { throw "The window was not drawn." }[0m
+2026-12-16T21:42:37.0696964Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-16T21:42:37.0697317Z env:
+2026-12-16T21:42:37.0699441Z   GH_TOKEN: ***
+2026-12-16T21:42:37.0699674Z   GH_REPO: philrome/framewright
+2026-12-16T21:42:37.0699976Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:42:37.0700374Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-16T21:42:37.0700779Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:42:37.0701127Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:42:37.0701473Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:42:37.0701765Z ##[endgroup]
+2026-12-16T21:43:24.1522539Z 2026-12-16 21:42:48,214 INFO framewright.__main__: Framewright 0.16.1 starting
+2026-12-16T21:43:24.1524161Z 2026-12-16 21:42:48,668 WARNING framewright.__main__: No OpenGL 3.3 graphics driver, restarting with software rendering
+2026-12-16T21:43:24.1526697Z 2026-12-16 21:42:49,215 INFO framewright.__main__: Framewright 0.16.1 starting
+2026-12-16T21:43:24.1534620Z 2026-12-16 21:42:50,031 INFO framewright.ui.viewer: OpenGL 3.3 (Core Profile) Mesa 11.2.2 on Gallium 0.4 on llvmpipe (LLVM 3.6, 128 bits)
+2026-12-16T21:43:24.1921403Z ##[group]Run gh release upload "$GITHUB_REF_NAME" dist/*.msi --clobber
+2026-12-16T21:43:24.1922149Z [36;1mgh release upload "$GITHUB_REF_NAME" dist/*.msi --clobber[0m
+2026-12-16T21:43:24.1938161Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-16T21:43:24.1938704Z env:
+2026-12-16T21:43:24.1942161Z   GH_TOKEN: ***
+2026-12-16T21:43:24.1942513Z   GH_REPO: philrome/framewright
+2026-12-16T21:43:24.1943070Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:43:24.1943720Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-16T21:43:24.1944363Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:43:24.1944951Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:43:24.1945544Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-16T21:43:24.1945993Z ##[endgroup]
+2026-12-16T21:43:37.3385725Z Post job cleanup.
+2026-12-16T21:43:37.4528812Z (node:6068) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T21:43:37.4529944Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T21:43:37.4755739Z Post job cleanup.
+2026-12-16T21:43:37.6310812Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-16T21:43:37.6533087Z git version 2.56.1.windows.2
+2026-12-16T21:43:37.6616747Z Temporarily overriding HOME='D:\a\_temp\23d64fda-a321-41fa-9254-fbf973713e4b' before making global git config changes
+2026-12-16T21:43:37.6617802Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T21:43:37.6618767Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\framewright\framewright
+2026-12-16T21:43:37.6837116Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T21:43:37.7069474Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-16T21:43:38.1381912Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T21:43:38.1583643Z http.https://github.com/.extraheader
+2026-12-16T21:43:38.1614207Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T21:43:38.1983239Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-16T21:43:38.6213330Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T21:43:38.6444092Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-16T21:43:39.0907007Z Cleaning up orphan processes
+2026-12-16T21:43:39.1093023Z Terminate orphan process: pid (5496) (Framewright)
+2026-12-16T21:43:39.1257549Z Terminate orphan process: pid (2880) (Framewright)
+2026-12-16T21:43:39.1432126Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
