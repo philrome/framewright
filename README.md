@@ -110,7 +110,9 @@ What is not included, and the known limits, are at the end of the [guide](framew
 
 ## Tutorials
 
-81 short videos, 78 minutes in all, show every feature. They are in English with subtitles. Click a title to download it, or find them all under
+81 short videos, 78 minutes in all, show every feature. They are in English with subtitles. Watch them in order in the
+**[Framewright Tutorials playlist on YouTube](https://www.youtube.com/playlist?list=PLazb4aWtSKTg)**,
+click a title to download it, or find them all under
 **[Tutorials](https://github.com/philrome/framewright/releases/tag/tutorials)** in the releases. Are you new? Watch 1 and 2 first.
 
 They were recorded on Windows. On a Mac and on Linux the app looks the same; on a Mac, use ⌘ where they say Ctrl. The first one installs the app on Windows, so follow
@@ -121,159 +123,159 @@ They were recorded on Windows. On a Mac and on Linux the app looks the same; on 
 
 **Installation and basics**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 1 | [Install Framewright and take the tour](https://github.com/philrome/framewright/releases/download/tutorials/001_Install_and_tour.mp4) | Install, start and find your way around | 1:51 |
-| 2 | [Your first edit, from import to export](https://github.com/philrome/framewright/releases/download/tutorials/002_Your_first_edit.mp4) | Make a whole short video | 1:41 |
-| 3 | [Projects, saving and recovery](https://github.com/philrome/framewright/releases/download/tutorials/003_Projects_saving_recovery.mp4) | Start projects correctly and never lose work | 1:30 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 1 | [Install Framewright and take the tour](https://github.com/philrome/framewright/releases/download/tutorials/001_Install_and_tour.mp4) | Install, start and find your way around | 1:51 | [Watch](https://youtu.be/g6pED_QpjII) |
+| 2 | [Your first edit, from import to export](https://github.com/philrome/framewright/releases/download/tutorials/002_Your_first_edit.mp4) | Make a whole short video | 1:41 | [Watch](https://youtu.be/4DybZ0nitYk) |
+| 3 | [Projects, saving and recovery](https://github.com/philrome/framewright/releases/download/tutorials/003_Projects_saving_recovery.mp4) | Start projects correctly and never lose work | 1:30 | [Watch](https://youtu.be/A3K-8S7DlHk) |
 
 **Media**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 4 | [Import and organise media](https://github.com/philrome/framewright/releases/download/tutorials/004_Import_and_organise.mp4) | Bring in footage and keep it tidy | 1:29 |
-| 5 | [Smooth playback with large footage](https://github.com/philrome/framewright/releases/download/tutorials/005_Smooth_playback.mp4) | Keep 4K footage fluid | 1:08 |
-| 6 | [Free stock photos and videos](https://github.com/philrome/framewright/releases/download/tutorials/006_Free_stock_media.mp4) | Find and credit free material | 1:05 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 4 | [Import and organise media](https://github.com/philrome/framewright/releases/download/tutorials/004_Import_and_organise.mp4) | Bring in footage and keep it tidy | 1:29 | [Watch](https://youtu.be/zBG5E9-RcI0) |
+| 5 | [Smooth playback with large footage](https://github.com/philrome/framewright/releases/download/tutorials/005_Smooth_playback.mp4) | Keep 4K footage fluid | 1:08 | [Watch](https://youtu.be/RCoBWnIrzM0) |
+| 6 | [Free stock photos and videos](https://github.com/philrome/framewright/releases/download/tutorials/006_Free_stock_media.mp4) | Find and credit free material | 1:05 | [Watch](https://youtu.be/vAsasqbGDFs) |
 
 **Timeline editing**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 7 | [Playback and moving through time](https://github.com/philrome/framewright/releases/download/tutorials/007_Playback_and_time.mp4) | Get to any frame quickly | 1:05 |
-| 8 | [The timeline: add, move and trim clips](https://github.com/philrome/framewright/releases/download/tutorials/008_Timeline_basics.mp4) | Build a sequence | 1:09 |
-| 9 | [Select, copy, group and mark](https://github.com/philrome/framewright/releases/download/tutorials/009_Select_copy_group.mp4) | Work on several clips at once | 1:08 |
-| 10 | [Tracks: layers, mute, solo and lock](https://github.com/philrome/framewright/releases/download/tutorials/010_Tracks.mp4) | Control each track | 1:00 |
-| 11 | [Compound clips](https://github.com/philrome/framewright/releases/download/tutorials/011_Compound_clips.mp4) | Treat many clips as one | 0:51 |
-| 12 | [Speed, reverse and freeze](https://github.com/philrome/framewright/releases/download/tutorials/012_Speed_reverse_freeze.mp4) | Change time | 1:15 |
-| 13 | [Split a film into its scenes](https://github.com/philrome/framewright/releases/download/tutorials/013_Split_into_scenes.mp4) | Find cuts automatically | 0:43 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 7 | [Playback and moving through time](https://github.com/philrome/framewright/releases/download/tutorials/007_Playback_and_time.mp4) | Get to any frame quickly | 1:05 | [Watch](https://youtu.be/0XvDd_9HxGA) |
+| 8 | [The timeline: add, move and trim clips](https://github.com/philrome/framewright/releases/download/tutorials/008_Timeline_basics.mp4) | Build a sequence | 1:09 | [Watch](https://youtu.be/1BTLI8_PBsg) |
+| 9 | [Select, copy, group and mark](https://github.com/philrome/framewright/releases/download/tutorials/009_Select_copy_group.mp4) | Work on several clips at once | 1:08 | [Watch](https://youtu.be/A9knfmx_qcE) |
+| 10 | [Tracks: layers, mute, solo and lock](https://github.com/philrome/framewright/releases/download/tutorials/010_Tracks.mp4) | Control each track | 1:00 | [Watch](https://youtu.be/3A-e9BkTCAk) |
+| 11 | [Compound clips](https://github.com/philrome/framewright/releases/download/tutorials/011_Compound_clips.mp4) | Treat many clips as one | 0:51 | [Watch](https://youtu.be/Jr4r3c_vZyY) |
+| 12 | [Speed, reverse and freeze](https://github.com/philrome/framewright/releases/download/tutorials/012_Speed_reverse_freeze.mp4) | Change time | 1:15 | [Watch](https://youtu.be/cwjGmh6kCiA) |
+| 13 | [Split a film into its scenes](https://github.com/philrome/framewright/releases/download/tutorials/013_Split_into_scenes.mp4) | Find cuts automatically | 0:43 | [Watch](https://youtu.be/IEkxWuRffFU) |
 
 **Transform and compositing**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 14 | [Position, size and rotation](https://github.com/philrome/framewright/releases/download/tutorials/014_Position_size_rotation.mp4) | Place a clip in the frame | 1:09 |
-| 15 | [Crop and straighten](https://github.com/philrome/framewright/releases/download/tutorials/015_Crop_and_straighten.mp4) | Keep only what matters | 1:11 |
-| 16 | [Opacity and blend modes, part 1](https://github.com/philrome/framewright/releases/download/tutorials/016_Blend_modes_1.mp4) | Mix layers | 1:06 |
-| 17 | [Opacity and blend modes, part 2](https://github.com/philrome/framewright/releases/download/tutorials/017_Blend_modes_2.mp4) | Mix layers | 0:57 |
-| 18 | [Adjustment layers and solid colours](https://github.com/philrome/framewright/releases/download/tutorials/018_Adjustment_layers.mp4) | Change everything below at once | 0:48 |
-| 19 | [Change shape: vertical, square and wide](https://github.com/philrome/framewright/releases/download/tutorials/019_Change_shape.mp4) | One edit for every platform | 1:05 |
-| 20 | [Steady a shaky video](https://github.com/philrome/framewright/releases/download/tutorials/020_Stabilise.mp4) | Stabilise | 0:51 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 14 | [Position, size and rotation](https://github.com/philrome/framewright/releases/download/tutorials/014_Position_size_rotation.mp4) | Place a clip in the frame | 1:09 | [Watch](https://youtu.be/pO199nvuDOk) |
+| 15 | [Crop and straighten](https://github.com/philrome/framewright/releases/download/tutorials/015_Crop_and_straighten.mp4) | Keep only what matters | 1:11 | [Watch](https://youtu.be/CGrgWOAJwoc) |
+| 16 | [Opacity and blend modes, part 1](https://github.com/philrome/framewright/releases/download/tutorials/016_Blend_modes_1.mp4) | Mix layers | 1:06 | [Watch](https://youtu.be/SuXwEDT3XH8) |
+| 17 | [Opacity and blend modes, part 2](https://github.com/philrome/framewright/releases/download/tutorials/017_Blend_modes_2.mp4) | Mix layers | 0:57 | [Watch](https://youtu.be/Re9I4i-cpjw) |
+| 18 | [Adjustment layers and solid colours](https://github.com/philrome/framewright/releases/download/tutorials/018_Adjustment_layers.mp4) | Change everything below at once | 0:48 | [Watch](https://youtu.be/asHIntEacwU) |
+| 19 | [Change shape: vertical, square and wide](https://github.com/philrome/framewright/releases/download/tutorials/019_Change_shape.mp4) | One edit for every platform | 1:05 | [Watch](https://youtu.be/Tx-ei9AQPRk) |
+| 20 | [Steady a shaky video](https://github.com/philrome/framewright/releases/download/tutorials/020_Stabilise.mp4) | Stabilise | 0:51 | [Watch](https://youtu.be/RXYFwpVweXg) |
 
 **Masking**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 21 | [Masks: rectangle and ellipse](https://github.com/philrome/framewright/releases/download/tutorials/021_Masks_rectangle_ellipse.mp4) | Show part of a clip | 0:54 |
-| 22 | [Masks: the pen tool and Bezier curves](https://github.com/philrome/framewright/releases/download/tutorials/022_Masks_pen.mp4) | Draw any shape | 0:55 |
-| 23 | [Masks: combine, invert and limit effects](https://github.com/philrome/framewright/releases/download/tutorials/023_Masks_combine.mp4) | Use several masks together | 0:46 |
-| 24 | [Masks: animate and follow](https://github.com/philrome/framewright/releases/download/tutorials/024_Masks_animate_follow.mp4) | Moving masks and mask transitions | 1:00 |
-| 25 | [Hide faces automatically](https://github.com/philrome/framewright/releases/download/tutorials/025_Hide_faces.mp4) | Protect people in your video | 0:44 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 21 | [Masks: rectangle and ellipse](https://github.com/philrome/framewright/releases/download/tutorials/021_Masks_rectangle_ellipse.mp4) | Show part of a clip | 0:54 | [Watch](https://youtu.be/rzeRd7pNjPg) |
+| 22 | [Masks: the pen tool and Bezier curves](https://github.com/philrome/framewright/releases/download/tutorials/022_Masks_pen.mp4) | Draw any shape | 0:55 | [Watch](https://youtu.be/fiM2G8WjjK4) |
+| 23 | [Masks: combine, invert and limit effects](https://github.com/philrome/framewright/releases/download/tutorials/023_Masks_combine.mp4) | Use several masks together | 0:46 | [Watch](https://youtu.be/uE2AcbExmZI) |
+| 24 | [Masks: animate and follow](https://github.com/philrome/framewright/releases/download/tutorials/024_Masks_animate_follow.mp4) | Moving masks and mask transitions | 1:00 | [Watch](https://youtu.be/hNiP7yE-zOY) |
+| 25 | [Hide faces automatically](https://github.com/philrome/framewright/releases/download/tutorials/025_Hide_faces.mp4) | Protect people in your video | 0:44 | [Watch](https://youtu.be/eHZwV-ujtn4) |
 
 **Motion tracking**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 26 | [Track a point or an object](https://github.com/philrome/framewright/releases/download/tutorials/026_Track_point_object.mp4) | Follow something that moves | 1:05 |
-| 27 | [Attach text, pictures and masks to movement](https://github.com/philrome/framewright/releases/download/tutorials/027_Attach_to_movement.mp4) | Make things stick | 0:49 |
-| 28 | [Track a flat surface](https://github.com/philrome/framewright/releases/download/tutorials/028_Track_surface.mp4) | Replace a screen or sign | 0:42 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 26 | [Track a point or an object](https://github.com/philrome/framewright/releases/download/tutorials/026_Track_point_object.mp4) | Follow something that moves | 1:05 | [Watch](https://youtu.be/_SdqcGAyazA) |
+| 27 | [Attach text, pictures and masks to movement](https://github.com/philrome/framewright/releases/download/tutorials/027_Attach_to_movement.mp4) | Make things stick | 0:49 | [Watch](https://youtu.be/PQboqVzixfE) |
+| 28 | [Track a flat surface](https://github.com/philrome/framewright/releases/download/tutorials/028_Track_surface.mp4) | Replace a screen or sign | 0:42 | [Watch](https://youtu.be/u6Y9c8Z1Mfw) |
 
 **Keyframes**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 29 | [Keyframes: make anything move](https://github.com/philrome/framewright/releases/download/tutorials/029_Keyframes.mp4) | Animate values | 0:50 |
-| 30 | [The keyframe editor and graph](https://github.com/philrome/framewright/releases/download/tutorials/030_Keyframe_graph.mp4) | Control the timing | 1:01 |
-| 31 | [Ready-made animations: arriving](https://github.com/philrome/framewright/releases/download/tutorials/031_Animations_arriving.mp4) | One-click entrances | 1:06 |
-| 32 | [Ready-made animations: leaving](https://github.com/philrome/framewright/releases/download/tutorials/032_Animations_leaving.mp4) | One-click exits | 1:06 |
-| 33 | [Ready-made animations: the whole time](https://github.com/philrome/framewright/releases/download/tutorials/033_Animations_whole_time.mp4) | Constant movement | 1:08 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 29 | [Keyframes: make anything move](https://github.com/philrome/framewright/releases/download/tutorials/029_Keyframes.mp4) | Animate values | 0:50 | [Watch](https://youtu.be/yQwyqydiun4) |
+| 30 | [The keyframe editor and graph](https://github.com/philrome/framewright/releases/download/tutorials/030_Keyframe_graph.mp4) | Control the timing | 1:01 | [Watch](https://youtu.be/62jU6iw9uEg) |
+| 31 | [Ready-made animations: arriving](https://github.com/philrome/framewright/releases/download/tutorials/031_Animations_arriving.mp4) | One-click entrances | 1:06 | [Watch](https://youtu.be/jVc1vfr577c) |
+| 32 | [Ready-made animations: leaving](https://github.com/philrome/framewright/releases/download/tutorials/032_Animations_leaving.mp4) | One-click exits | 1:06 | [Watch](https://youtu.be/xrQDYtdluU4) |
+| 33 | [Ready-made animations: the whole time](https://github.com/philrome/framewright/releases/download/tutorials/033_Animations_whole_time.mp4) | Constant movement | 1:08 | [Watch](https://youtu.be/FiHTGfLkN3A) |
 
 **Effects and filters**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 34 | [Using effects](https://github.com/philrome/framewright/releases/download/tutorials/034_Using_effects.mp4) | Add, order, animate and mask effects | 1:01 |
-| 35 | [Effects: blur and sharpen](https://github.com/philrome/framewright/releases/download/tutorials/035_Effects_blur_and_sharpen.mp4) | Every blur and sharpen effect and its settings | 0:58 |
-| 36 | [Effects: light](https://github.com/philrome/framewright/releases/download/tutorials/036_Effects_light.mp4) | Every light effect and its settings | 1:07 |
-| 37 | [Effects: colour](https://github.com/philrome/framewright/releases/download/tutorials/037_Effects_colour.mp4) | Every colour effect and its settings | 1:03 |
-| 38 | [Effects: distort](https://github.com/philrome/framewright/releases/download/tutorials/038_Effects_distort.mp4) | Every distort effect and its settings | 1:05 |
-| 39 | [Effects: style](https://github.com/philrome/framewright/releases/download/tutorials/039_Effects_style.mp4) | Every style effect and its settings | 0:40 |
-| 40 | [Effects: motion](https://github.com/philrome/framewright/releases/download/tutorials/040_Effects_motion.mp4) | Every motion effect and its settings | 0:47 |
-| 41 | [Effects: split screen](https://github.com/philrome/framewright/releases/download/tutorials/041_Effects_split_screen.mp4) | Every split screen effect and its settings | 0:38 |
-| 42 | [Effects: art](https://github.com/philrome/framewright/releases/download/tutorials/042_Effects_art.mp4) | Every art effect and its settings | 0:34 |
-| 43 | [Effects: retro](https://github.com/philrome/framewright/releases/download/tutorials/043_Effects_retro.mp4) | Every retro effect and its settings | 0:38 |
-| 44 | [Effects: weather and particles](https://github.com/philrome/framewright/releases/download/tutorials/044_Effects_weather_and_particles.mp4) | Every weather and particles effect and its settings | 1:03 |
-| 45 | [Effects: frames](https://github.com/philrome/framewright/releases/download/tutorials/045_Effects_frames.mp4) | Every frames effect and its settings | 0:39 |
-| 46 | [Filters: portrait and cinema](https://github.com/philrome/framewright/releases/download/tutorials/046_Filters_portrait_and_cinema.mp4) | Give footage a look | 0:49 |
-| 47 | [Filters: film and retro](https://github.com/philrome/framewright/releases/download/tutorials/047_Filters_film_and_retro.mp4) | Give footage a look | 0:46 |
-| 48 | [Filters: landscape, food, night, black and white](https://github.com/philrome/framewright/releases/download/tutorials/048_Filters_landscape_food_night_black_and_white.mp4) | Give footage a look | 0:54 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 34 | [Using effects](https://github.com/philrome/framewright/releases/download/tutorials/034_Using_effects.mp4) | Add, order, animate and mask effects | 1:01 | [Watch](https://youtu.be/4D19mqFluyw) |
+| 35 | [Effects: blur and sharpen](https://github.com/philrome/framewright/releases/download/tutorials/035_Effects_blur_and_sharpen.mp4) | Every blur and sharpen effect and its settings | 0:58 | [Watch](https://youtu.be/rz28KyMY8oQ) |
+| 36 | [Effects: light](https://github.com/philrome/framewright/releases/download/tutorials/036_Effects_light.mp4) | Every light effect and its settings | 1:07 | [Watch](https://youtu.be/MQ2LlstWyKY) |
+| 37 | [Effects: colour](https://github.com/philrome/framewright/releases/download/tutorials/037_Effects_colour.mp4) | Every colour effect and its settings | 1:03 | [Watch](https://youtu.be/9oLyVqTGSIU) |
+| 38 | [Effects: distort](https://github.com/philrome/framewright/releases/download/tutorials/038_Effects_distort.mp4) | Every distort effect and its settings | 1:05 | [Watch](https://youtu.be/B3n4bcH-dQ8) |
+| 39 | [Effects: style](https://github.com/philrome/framewright/releases/download/tutorials/039_Effects_style.mp4) | Every style effect and its settings | 0:40 | [Watch](https://youtu.be/-1czbvLJc9c) |
+| 40 | [Effects: motion](https://github.com/philrome/framewright/releases/download/tutorials/040_Effects_motion.mp4) | Every motion effect and its settings | 0:47 | [Watch](https://youtu.be/DWq2ZvwvokY) |
+| 41 | [Effects: split screen](https://github.com/philrome/framewright/releases/download/tutorials/041_Effects_split_screen.mp4) | Every split screen effect and its settings | 0:38 | [Watch](https://youtu.be/62G6y4CQMi4) |
+| 42 | [Effects: art](https://github.com/philrome/framewright/releases/download/tutorials/042_Effects_art.mp4) | Every art effect and its settings | 0:34 | [Watch](https://youtu.be/cTo5vgA_PXo) |
+| 43 | [Effects: retro](https://github.com/philrome/framewright/releases/download/tutorials/043_Effects_retro.mp4) | Every retro effect and its settings | 0:38 | [Watch](https://youtu.be/iAAEtfG6o4E) |
+| 44 | [Effects: weather and particles](https://github.com/philrome/framewright/releases/download/tutorials/044_Effects_weather_and_particles.mp4) | Every weather and particles effect and its settings | 1:03 | [Watch](https://youtu.be/VQ0xSh8jRME) |
+| 45 | [Effects: frames](https://github.com/philrome/framewright/releases/download/tutorials/045_Effects_frames.mp4) | Every frames effect and its settings | 0:39 | [Watch](https://youtu.be/mfXqa2bdblA) |
+| 46 | [Filters: portrait and cinema](https://github.com/philrome/framewright/releases/download/tutorials/046_Filters_portrait_and_cinema.mp4) | Give footage a look | 0:49 | [Watch](https://youtu.be/NsNxBH4E3yY) |
+| 47 | [Filters: film and retro](https://github.com/philrome/framewright/releases/download/tutorials/047_Filters_film_and_retro.mp4) | Give footage a look | 0:46 | [Watch](https://youtu.be/mDhBqAKglqc) |
+| 48 | [Filters: landscape, food, night, black and white](https://github.com/philrome/framewright/releases/download/tutorials/048_Filters_landscape_food_night_black_and_white.mp4) | Give footage a look | 0:54 | [Watch](https://youtu.be/HsJYuKkrXV8) |
 
 **Colour**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 49 | [Correct light and colour](https://github.com/philrome/framewright/releases/download/tutorials/049_Correct_light_and_colour.mp4) | Fix a shot | 1:11 |
-| 50 | [Colour wheels and curves](https://github.com/philrome/framewright/releases/download/tutorials/050_Colour_wheels_and_curves.mp4) | Grade a shot | 0:54 |
-| 51 | [LUTs](https://github.com/philrome/framewright/releases/download/tutorials/051_LUTs.mp4) | Use ready-made looks | 0:31 |
-| 52 | [Scopes](https://github.com/philrome/framewright/releases/download/tutorials/052_Scopes.mp4) | Judge colour by measuring | 0:51 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 49 | [Correct light and colour](https://github.com/philrome/framewright/releases/download/tutorials/049_Correct_light_and_colour.mp4) | Fix a shot | 1:11 | [Watch](https://youtu.be/igwKg-GLCuk) |
+| 50 | [Colour wheels and curves](https://github.com/philrome/framewright/releases/download/tutorials/050_Colour_wheels_and_curves.mp4) | Grade a shot | 0:54 | [Watch](https://youtu.be/OgqDHxfwIeQ) |
+| 51 | [LUTs](https://github.com/philrome/framewright/releases/download/tutorials/051_LUTs.mp4) | Use ready-made looks | 0:31 | [Watch](https://youtu.be/ZY8AHcUnwps) |
+| 52 | [Scopes](https://github.com/philrome/framewright/releases/download/tutorials/052_Scopes.mp4) | Judge colour by measuring | 0:51 | [Watch](https://youtu.be/8ktDDQyiZGk) |
 
 **Audio**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 53 | [Sound basics](https://github.com/philrome/framewright/releases/download/tutorials/053_Sound_basics.mp4) | Levels and fades | 1:02 |
-| 54 | [The mixer](https://github.com/philrome/framewright/releases/download/tutorials/054_The_mixer.mp4) | Balance the tracks | 0:52 |
-| 55 | [Music and sound effects online](https://github.com/philrome/framewright/releases/download/tutorials/055_Music_and_sound_effects_online.mp4) | Search, listen and download | 0:38 |
-| 56 | [Sound effects: tone, clean-up and loudness](https://github.com/philrome/framewright/releases/download/tutorials/056_Sound_effects_tone_cleanup_loudness.mp4) | Improve and change sound | 1:20 |
-| 57 | [Sound effects: space and voice](https://github.com/philrome/framewright/releases/download/tutorials/057_Sound_effects_space_and_voice.mp4) | Improve and change sound | 1:13 |
-| 58 | [Voice changer](https://github.com/philrome/framewright/releases/download/tutorials/058_Voice_changer.mp4) | All voices | 1:19 |
-| 59 | [Turn music down under speech, and find beats](https://github.com/philrome/framewright/releases/download/tutorials/059_Duck_and_beats.mp4) | Automatic mixing and cutting to music | 0:43 |
-| 60 | [Record your voice and text to speech](https://github.com/philrome/framewright/releases/download/tutorials/060_Record_and_text_to_speech.mp4) | Add narration | 0:52 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 53 | [Sound basics](https://github.com/philrome/framewright/releases/download/tutorials/053_Sound_basics.mp4) | Levels and fades | 1:02 | [Watch](https://youtu.be/SS5F5S2r0lE) |
+| 54 | [The mixer](https://github.com/philrome/framewright/releases/download/tutorials/054_The_mixer.mp4) | Balance the tracks | 0:52 | [Watch](https://youtu.be/HfBBCJH4ybA) |
+| 55 | [Music and sound effects online](https://github.com/philrome/framewright/releases/download/tutorials/055_Music_and_sound_effects_online.mp4) | Search, listen and download | 0:38 | [Watch](https://youtu.be/frpDYUV0fL4) |
+| 56 | [Sound effects: tone, clean-up and loudness](https://github.com/philrome/framewright/releases/download/tutorials/056_Sound_effects_tone_cleanup_loudness.mp4) | Improve and change sound | 1:20 | [Watch](https://youtu.be/RPv4GC2AETA) |
+| 57 | [Sound effects: space and voice](https://github.com/philrome/framewright/releases/download/tutorials/057_Sound_effects_space_and_voice.mp4) | Improve and change sound | 1:13 | [Watch](https://youtu.be/NKlqNn2J7uE) |
+| 58 | [Voice changer](https://github.com/philrome/framewright/releases/download/tutorials/058_Voice_changer.mp4) | All voices | 1:19 | [Watch](https://youtu.be/3xJQux9CL5I) |
+| 59 | [Turn music down under speech, and find beats](https://github.com/philrome/framewright/releases/download/tutorials/059_Duck_and_beats.mp4) | Automatic mixing and cutting to music | 0:43 | [Watch](https://youtu.be/PmUYzMT374Q) |
+| 60 | [Record your voice and text to speech](https://github.com/philrome/framewright/releases/download/tutorials/060_Record_and_text_to_speech.mp4) | Add narration | 0:52 | [Watch](https://youtu.be/OxvZqFLVC-8) |
 
 **Text and captions**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 61 | [Text: add, type and style](https://github.com/philrome/framewright/releases/download/tutorials/061_Text_add_type_and_style.mp4) | Titles that look right | 1:16 |
-| 62 | [Text styles, part 1](https://github.com/philrome/framewright/releases/download/tutorials/062_Text_styles_part_1.mp4) | Every ready-made style | 1:10 |
-| 63 | [Text styles, part 2](https://github.com/philrome/framewright/releases/download/tutorials/063_Text_styles_part_2.mp4) | Every ready-made style | 1:09 |
-| 64 | [Text animation and spoken words](https://github.com/philrome/framewright/releases/download/tutorials/064_Text_animation_and_spoken_words.mp4) | Moving titles | 1:14 |
-| 65 | [Captions by themselves](https://github.com/philrome/framewright/releases/download/tutorials/065_Captions_by_themselves.mp4) | From speech to captions | 0:50 |
-| 66 | [Subtitle files](https://github.com/philrome/framewright/releases/download/tutorials/066_Subtitle_files.mp4) | SRT in and out | 0:34 |
-| 67 | [Moving stickers](https://github.com/philrome/framewright/releases/download/tutorials/067_Moving_stickers.mp4) | Subscribe buttons, hearts and more | 1:18 |
-| 68 | [Shapes and emoji](https://github.com/philrome/framewright/releases/download/tutorials/068_Shapes_and_emoji.mp4) | Arrows, bubbles and labels | 1:33 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 61 | [Text: add, type and style](https://github.com/philrome/framewright/releases/download/tutorials/061_Text_add_type_and_style.mp4) | Titles that look right | 1:16 | [Watch](https://youtu.be/_OyOeJvaoP0) |
+| 62 | [Text styles, part 1](https://github.com/philrome/framewright/releases/download/tutorials/062_Text_styles_part_1.mp4) | Every ready-made style | 1:10 | [Watch](https://youtu.be/Kw81S7VFv5Q) |
+| 63 | [Text styles, part 2](https://github.com/philrome/framewright/releases/download/tutorials/063_Text_styles_part_2.mp4) | Every ready-made style | 1:09 | [Watch](https://youtu.be/gVG1-sQcIfY) |
+| 64 | [Text animation and spoken words](https://github.com/philrome/framewright/releases/download/tutorials/064_Text_animation_and_spoken_words.mp4) | Moving titles | 1:14 | [Watch](https://youtu.be/XxosB2_c5pw) |
+| 65 | [Captions by themselves](https://github.com/philrome/framewright/releases/download/tutorials/065_Captions_by_themselves.mp4) | From speech to captions | 0:50 | [Watch](https://youtu.be/TOcGB2rNNcs) |
+| 66 | [Subtitle files](https://github.com/philrome/framewright/releases/download/tutorials/066_Subtitle_files.mp4) | SRT in and out | 0:34 | [Watch](https://youtu.be/8ggXo4v1b2M) |
+| 67 | [Moving stickers](https://github.com/philrome/framewright/releases/download/tutorials/067_Moving_stickers.mp4) | Subscribe buttons, hearts and more | 1:18 | [Watch](https://youtu.be/Ybpchkd0AYQ) |
+| 68 | [Shapes and emoji](https://github.com/philrome/framewright/releases/download/tutorials/068_Shapes_and_emoji.mp4) | Arrows, bubbles and labels | 1:33 | [Watch](https://youtu.be/tl9bbu_nO3E) |
 
 **Transitions**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 69 | [Using transitions](https://github.com/philrome/framewright/releases/download/tutorials/069_Using_transitions.mp4) | Add, change and remove | 0:38 |
-| 70 | [Transitions: dissolve](https://github.com/philrome/framewright/releases/download/tutorials/070_Transitions_dissolve.mp4) | Every one, with its settings | 0:42 |
-| 71 | [Transitions: wipe, part 1](https://github.com/philrome/framewright/releases/download/tutorials/071_Transitions_wipe_part_1.mp4) | Every one, with its settings | 0:48 |
-| 72 | [Transitions: wipe, part 2](https://github.com/philrome/framewright/releases/download/tutorials/072_Transitions_wipe_part_2.mp4) | Every one, with its settings | 0:42 |
-| 73 | [Transitions: move, part 1](https://github.com/philrome/framewright/releases/download/tutorials/073_Transitions_move_part_1.mp4) | Every one, with its settings | 0:42 |
-| 74 | [Transitions: move, part 2](https://github.com/philrome/framewright/releases/download/tutorials/074_Transitions_move_part_2.mp4) | Every one, with its settings | 0:37 |
-| 75 | [Transitions: style](https://github.com/philrome/framewright/releases/download/tutorials/075_Transitions_style.mp4) | Every one, with its settings | 0:50 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 69 | [Using transitions](https://github.com/philrome/framewright/releases/download/tutorials/069_Using_transitions.mp4) | Add, change and remove | 0:38 | [Watch](https://youtu.be/h3o6kd-jNGg) |
+| 70 | [Transitions: dissolve](https://github.com/philrome/framewright/releases/download/tutorials/070_Transitions_dissolve.mp4) | Every one, with its settings | 0:42 | [Watch](https://youtu.be/tSH7kxKKO4k) |
+| 71 | [Transitions: wipe, part 1](https://github.com/philrome/framewright/releases/download/tutorials/071_Transitions_wipe_part_1.mp4) | Every one, with its settings | 0:48 | [Watch](https://youtu.be/6ufXLANy064) |
+| 72 | [Transitions: wipe, part 2](https://github.com/philrome/framewright/releases/download/tutorials/072_Transitions_wipe_part_2.mp4) | Every one, with its settings | 0:42 | [Watch](https://youtu.be/Vb_XSSca3Ho) |
+| 73 | [Transitions: move, part 1](https://github.com/philrome/framewright/releases/download/tutorials/073_Transitions_move_part_1.mp4) | Every one, with its settings | 0:42 | [Watch](https://youtu.be/grDcsFGdvOI) |
+| 74 | [Transitions: move, part 2](https://github.com/philrome/framewright/releases/download/tutorials/074_Transitions_move_part_2.mp4) | Every one, with its settings | 0:37 | [Watch](https://youtu.be/W_foKcChE-k) |
+| 75 | [Transitions: style](https://github.com/philrome/framewright/releases/download/tutorials/075_Transitions_style.mp4) | Every one, with its settings | 0:50 | [Watch](https://youtu.be/PIq2TW0GzAg) |
 
 **Chroma key and background**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 76 | [Green screen](https://github.com/philrome/framewright/releases/download/tutorials/076_Green_screen.mp4) | Replace a coloured background | 0:49 |
-| 77 | [Remove a background without a green screen](https://github.com/philrome/framewright/releases/download/tutorials/077_Remove_background.mp4) | Keep only the people | 0:35 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 76 | [Green screen](https://github.com/philrome/framewright/releases/download/tutorials/076_Green_screen.mp4) | Replace a coloured background | 0:49 | [Watch](https://youtu.be/oOCCWhnGMKM) |
+| 77 | [Remove a background without a green screen](https://github.com/philrome/framewright/releases/download/tutorials/077_Remove_background.mp4) | Keep only the people | 0:35 | [Watch](https://youtu.be/URJk0Fg2nmc) |
 
 **Export**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 78 | [Export a video](https://github.com/philrome/framewright/releases/download/tutorials/078_Export_a_video.mp4) | The right settings for every platform | 0:52 |
-| 79 | [Export sound, and queue exports](https://github.com/philrome/framewright/releases/download/tutorials/079_Export_sound_and_queue.mp4) | Sound files and several exports | 0:35 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 78 | [Export a video](https://github.com/philrome/framewright/releases/download/tutorials/078_Export_a_video.mp4) | The right settings for every platform | 0:52 | [Watch](https://youtu.be/TiPg-ZpBjkI) |
+| 79 | [Export sound, and queue exports](https://github.com/philrome/framewright/releases/download/tutorials/079_Export_sound_and_queue.mp4) | Sound files and several exports | 0:35 | [Watch](https://youtu.be/12pkrE0OzXI) |
 
 **More tools**
 
-| | Tutorial | What you learn | Length |
-|---|---|---|---|
-| 80 | [Every shortcut and mouse gesture](https://github.com/philrome/framewright/releases/download/tutorials/080_Shortcuts_and_gestures.mp4) | Work faster | 0:47 |
-| 81 | [Solving problems](https://github.com/philrome/framewright/releases/download/tutorials/081_Solving_problems.mp4) | Messages and what to do | 0:45 |
+| | Tutorial | What you learn | Length | YouTube |
+|---|---|---|---|---|
+| 80 | [Every shortcut and mouse gesture](https://github.com/philrome/framewright/releases/download/tutorials/080_Shortcuts_and_gestures.mp4) | Work faster | 0:47 | [Watch](https://youtu.be/R6tJAJVbbvI) |
+| 81 | [Solving problems](https://github.com/philrome/framewright/releases/download/tutorials/081_Solving_problems.mp4) | Messages and what to do | 0:45 | [Watch](https://youtu.be/gE3hTrxoDs8) |
 
 </details>
 
